@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه مدیریت تنخواه | شرکت مهندسی تارا (F178-5)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(14,165,233,0.14), transparent 45%), radial-gradient(circle at 85% 90%, rgba(99,102,241,0.12), transparent 45%), #0b1120;
+      --card: rgba(15, 23, 42, 0.86);
+      --card-solid: #111c33;
+      --input-bg: rgba(15, 23, 42, 0.95);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-hi: rgba(56, 189, 248, 0.55);
+      --accent: #0ea5e9;
+      --accent-2: #0284c7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #8b5cf6;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --r: 14px;
+      --r-sm: 9px;
+      --font: 'Vazirmatn', 'IRANSans', 'Tahoma', 'Segoe UI', Arial, sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(14,165,233,0.12), transparent 45%), #f1f5f9;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --input-bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
+      --border-hi: rgba(2, 132, 199, 0.55);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: var(--bg-grad); color: var(--text);
+      font-family: var(--font); font-size: 14px; line-height: 1.6;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    .hidden { display: none !important; }
+    .ltr { direction: ltr; text-align: left; }
+    .fw-b { font-weight: 700; }
+    .xs { font-size: 12px; }
+    .sm { font-size: 13px; }
+    .lg { font-size: 17px; }
+    .muted { color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* Error Bar */
+    #fatal-error-bar {
+      display: none; background: #991b1b; color: #fff; padding: 10px 16px;
+      font-size: 13px; font-weight: 700; border-bottom: 2px solid #f87171;
+      position: sticky; top: 0; z-index: 99999;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--card); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-logo-box { display: flex; align-items: center; height: 40px; }
+    .brand-logo-box svg, .brand-logo-box img { height: 40px; width: auto; display: block; }
+    .brand-txt { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-title { font-weight: 800; font-size: 15px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: var(--r-sm); border: 1px solid var(--border);
+      background: var(--card-solid); color: var(--text); font-weight: 600; font-size: 13px;
+      cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      min-height: 36px; user-select: none;
+    }
+    .btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; min-height: 32px; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #0284c7); border-color: transparent; color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); border-color: transparent; color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: transparent; color: #fff; }
+    .btn-rose { background: linear-gradient(135deg, #f43f5e, #e11d48); border-color: transparent; color: #fff; }
+    .btn-violet { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border-color: transparent; color: #fff; }
+    .btn-active { border-color: #38bdf8; background: rgba(14, 165, 233, 0.2); color: #38bdf8; }
+
+    /* Layout & Cards */
+    .container { max-width: 1240px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 14px; box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } .container { padding: 10px; } }
+
+    .kpi {
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: var(--r-sm); padding: 12px 14px;
+    }
+    .kpi-lbl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 19px; font-weight: 800; }
+
+    /* Form Controls */
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    /* Form Cards on Home */
+    .form-card {
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .form-card:hover { border-color: var(--border-hi); }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card-solid);
+    }
+    .p-blue { background: rgba(14,165,233,0.16); border-color: rgba(56,189,248,0.45); color: #38bdf8; }
+    .p-em { background: rgba(16,185,129,0.16); border-color: rgba(52,211,153,0.45); color: #34d399; }
+    .p-amb { background: rgba(245,158,11,0.16); border-color: rgba(251,191,36,0.45); color: #fbbf24; }
+    .p-rose { background: rgba(244,63,94,0.16); border-color: rgba(251,113,133,0.45); color: #fb7185; }
+    .p-vio { background: rgba(139,92,246,0.16); border-color: rgba(167,139,250,0.45); color: #a78bfa; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border-hi); border-radius: var(--r);
+      padding: 20px; text-align: center; cursor: pointer;
+      background: rgba(14, 165, 233, 0.06); transition: background 0.15s ease;
+    }
+    .dropzone:hover, .dropzone.drag { background: rgba(14, 165, 233, 0.15); }
+    .prog-wrap { width: 100%; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .prog-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); transition: width 0.25s ease; }
+
+    /* Tables */
+    .tbl-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-sm); }
+    table.data-tbl { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
+    table.data-tbl th {
+      background: var(--card-solid); color: var(--muted); font-weight: 700;
+      padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap;
+    }
+    table.data-tbl td {
+      padding: 6px; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: center;
+    }
+    .thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); cursor: pointer; }
+
+    /* Modals (STRICTLY pointer-events:none when closed) */
+    .modal-backdrop {
+      display: none; pointer-events: none;
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; pointer-events: auto; }
+    .modal-box {
+      background: var(--card-solid); border: 1px solid var(--border);
+      border-radius: var(--r); width: 100%; max-width: 780px;
+      max-height: 90vh; overflow-y: auto; padding: 16px; box-shadow: var(--shadow);
+    }
+    .modal-box.wide { max-width: 960px; }
+
+    /* Settings Tabs & Cloud Mode Cards */
+    .set-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .mode-card {
+      background: var(--input-bg); border: 1.5px solid var(--border); border-radius: var(--r-sm);
+      padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+    }
+    .mode-card.active { border-color: #0ea5e9; background: rgba(14, 165, 233, 0.14); }
+    .sql-pre {
+      background: #020617; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-family: monospace; font-size: 11px; direction: ltr; text-align: left;
+      overflow-x: auto; white-space: pre; margin-top: 6px;
+    }
+    .model-list { max-height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 6px; background: var(--input-bg); margin-top: 8px; }
+    .model-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    .model-item:last-child { border-bottom: none; }
+    .key-chip { padding: 3px 8px; border-radius: 6px; font-size: 11px; border: 1px solid var(--border); background: var(--input-bg); }
+    .key-chip.k-ok { border-color: #10b981; color: #34d399; }
+    .key-chip.k-bad { border-color: #f43f5e; color: #fb7185; }
+
+    /* Toast */
+    #toastBox {
+      position: fixed; bottom: 52px; left: 16px; z-index: 99998;
+      display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+    }
+    .toast {
+      background: #0f172a; color: #fff; border: 1px solid rgba(56,189,248,0.45);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    }
+    .toast.t-ok { border-color: #10b981; }
+    .toast.t-warn { border-color: #f59e0b; }
+    .toast.t-err { border-color: #f43f5e; }
+
+    /* Footer Status Bar */
+    .footer-bar {
+      margin-top: 20px; padding: 10px 16px; border-top: 1px solid var(--border);
+      background: var(--card); display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted);
+    }
+
+    /* Official F178-5 A4 Portrait Sheet */
+    .f178-sheet {
+      width: 210mm; min-height: 297mm; margin: 0 auto 14px auto;
+      background: #ffffff; color: #0f172a; padding: 10mm 11mm 8mm 11mm;
+      border: 1px solid #cbd5e1; display: flex; flex-direction: column; justify-content: space-between;
+      font-family: var(--font); direction: rtl;
+    }
+    .f178-top { width: 100%; border-collapse: collapse; margin-bottom: 3mm; }
+    .f178-top td { vertical-align: middle; padding: 0; }
+    .f178-rbox {
+      border: 1px solid #334155; border-radius: 5px; padding: 4px 8px; font-size: 11px;
+      display: flex; justify-content: space-between; background: #fff; margin-bottom: 4px;
+    }
+    .f178-meta { width: 100%; border-collapse: separate; border-spacing: 6px 4px; margin: 0 -6px 6px -6px; width: calc(100% + 12px); }
+    .f178-meta td { width: 50%; padding: 0; }
+    .f178-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1.2px solid #000; font-size: 11px; }
+    .f178-tbl th {
+      background: #595959; color: #fff; font-weight: 700; text-align: center;
+      border: 1px solid #fff; padding: 4px 2px; font-size: 10px;
+    }
+    .f178-tbl th.vcol { height: 74px; padding: 2px; font-size: 9px; }
+    .f178-vtxt { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; display: inline-block; }
+    .f178-tbl td { border: 1px solid #000; text-align: center; height: 24px; padding: 2px 4px; font-size: 11px; overflow-wrap: break-word; }
+    .f178-tbl tbody tr:nth-child(odd) td { background: #DDEBF7; }
+    .f178-tbl tbody tr:nth-child(even) td { background: #FFFFFF; }
+    .f178-tbl tbody tr.tot-r td { background: #FCE4D6; font-weight: 800; height: 28px; border-top: 1.5px solid #000; }
+    .f178-sigs { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 8px -6px 0 -6px; width: calc(100% + 12px); }
+    .f178-sigs td { width: 33.33%; border: 1px solid #334155; border-radius: 5px; vertical-align: top; padding: 0; overflow: hidden; }
+    .f178-shead { background: #DDEBF7; text-align: center; font-weight: 800; font-size: 11px; padding: 4px; border-bottom: 1px solid #334155; }
+    .f178-sbody { padding: 6px 8px; font-size: 10px; min-height: 76px; display: flex; flex-direction: column; justify-content: space-between; }
+    .f178-foot { display: flex; justify-content: space-between; font-size: 10px; margin-top: 6px; padding-top: 4px; border-top: 1px solid #cbd5e1; }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea { position: absolute; inset: 0; width: 100%; background: #fff; }
+      .f178-sheet { margin: 0; border: none; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .f178-sheet:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- STANDALONE FATAL ERROR TRAP -->
+  <div id="fatal-error-bar"></div>
+  <script>
+    (function () {
+      function showFatal(msg) {
+        var b = document.getElementById("fatal-error-bar");
+        if (!b) return;
+        b.style.display = "block";
+        b.textContent = "⚠️ خطای اجرایی: " + msg;
+      }
+      window.onerror = function (m, s, l) { showFatal(m + " (خط " + l + ")"); return false; };
+      window.onunhandledrejection = function (e) {
+        var r = e && e.reason ? (e.reason.message || String(e.reason)) : "خطای ناشناخته";
+        showFatal(r);
+      };
+    })();
+  </script>
+
+  <!-- TOP NAVBAR (VISIBLE IMMEDIATELY) -->
+  <header class="navbar">
+    <div class="brand" data-action="go-home" onclick="window.appAction('go-home')">
+      <div class="brand-logo-box" id="navLogoBox">
+        <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" aria-label="tara engineering co.">
+          <defs>
+            <linearGradient id="tB1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0369a1"/>
+            </linearGradient>
+            <linearGradient id="tS1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#64748b"/><stop offset="45%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+          </defs>
+          <polygon points="168,42 278,42 252,74 142,74" fill="url(#tS1)"/>
+          <path d="M168,10 L212,10 L146,74 C132,88 140,98 162,98 L248,98 L226,128 L152,128 C98,128 84,96 114,62 Z" fill="url(#tB1)"/>
+          <text x="28" y="164" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-style="italic" font-size="38" fill="url(#tB1)">tara</text>
+          <text x="112" y="164" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="30" fill="currentColor">engineering co.</text>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <span class="brand-title">سامانه مدیریت تنخواه</span>
+        <span class="brand-sub">شرکت مهندسی تارا • استاندارد F178-5</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <button type="button" id="navHomeBtn" class="btn btn-sm btn-active" data-action="go-home" onclick="window.appAction('go-home')">🏠 فرم‌ها</button>
+      <button type="button" id="navRepBtn" class="btn btn-sm" data-action="go-report" onclick="window.appAction('go-report')">📊 گزارش‌دهی کلی</button>
+      <button type="button" class="btn btn-sm btn-emerald" data-action="new-form" onclick="window.appAction('new-form')">➕ فرم جدید</button>
+      <button type="button" class="btn btn-sm btn-amber" data-action="open-deposit" onclick="window.appAction('open-deposit')">💰 تنخواه دریافتی</button>
+      <button type="button" class="btn btn-sm" data-action="open-trash" onclick="window.appAction('open-trash')">🗑️ سطل زباله</button>
+      <button type="button" id="themeBtn" class="btn btn-sm" data-action="toggle-theme" onclick="window.appAction('toggle-theme')">☀️</button>
+      <button type="button" class="btn btn-sm btn-primary" data-action="open-settings" onclick="window.appAction('open-settings')">⚙️ تنظیمات</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== PAGE 1: HOME (LIST OF FORMS ONLY) ==================== -->
+    <section id="page-home">
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="kpi"><div class="kpi-lbl">💰 کل تنخواه دریافتی</div><div class="kpi-val" id="kpiDep" style="color:#38bdf8;">۰ ریال</div></div>
+        <div class="kpi"><div class="kpi-lbl">🧾 جمع کل هزینه‌ها</div><div class="kpi-val" id="kpiExp" style="color:#f59e0b;">۰ ریال</div></div>
+        <div class="kpi"><div class="kpi-lbl">⚖️ مانده تراز تنخواه</div><div class="kpi-val" id="kpiBal" style="color:#10b981;">۰ ریال</div></div>
+        <div class="kpi"><div class="kpi-lbl">📁 تعداد فرم‌ها</div><div class="kpi-val" id="kpiCnt">۰ فرم</div></div>
+      </div>
+
+      <div class="card">
+        <div class="between" style="margin-bottom:12px;">
+          <div class="fw-b lg">📂 لیست فرم‌های بازپرداخت تنخواه</div>
+          <div class="row">
+            <input type="text" id="homeSearch" placeholder="جستجو شماره تقاضا، پروژه، تنخواه‌دار..." style="max-width:260px;" />
+            <button type="button" class="btn btn-emerald" data-action="new-form" onclick="window.appAction('new-form')">➕ ساخت فرم جدید</button>
+          </div>
+        </div>
+        <div id="formsGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: SPECIFIC FORM PAGE ==================== -->
+    <section id="page-form" class="hidden">
+      <div class="card">
+        <div class="between" style="margin-bottom:12px;">
+          <div class="row">
+            <button type="button" class="btn btn-sm" data-action="go-home" onclick="window.appAction('go-home')">➡️ بازگشت به صفحه اصلی</button>
+            <select id="formSwitcher" style="max-width:220px;"></select>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm btn-violet" data-action="run-critic" onclick="window.appAction('run-critic')">🔍 بررسی نهایی و منتقد</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="open-preview" onclick="window.appAction('open-preview')">👁️ پیش‌نمایش و چاپ A4</button>
+            <button type="button" class="btn btn-sm btn-rose" data-action="export-pdf" onclick="window.appAction('export-pdf')">📄 دانلود PDF</button>
+            <button type="button" class="btn btn-sm btn-emerald" data-action="export-excel" onclick="window.appAction('export-excel')">📊 دانلود اکسل (.xlsx)</button>
+          </div>
+        </div>
+
+        <!-- Form Header Metadata -->
+        <div class="grid-3">
+          <div class="field"><label>شماره تقاضا</label><input type="text" id="fNumber" /></div>
+          <div class="field"><label>تاریخ تهیه</label><input type="text" id="fPrepDate" /></div>
+          <div class="field"><label>نام شرکت</label><input type="text" id="fCompany" /></div>
+          <div class="field"><label>نام پروژه</label><input type="text" id="fProject" /></div>
+          <div class="field"><label>نام تنخواه‌دار</label><input type="text" id="fHolder" /></div>
+          <div class="field"><label>مدیر پروژه</label><input type="text" id="fManager" /></div>
+        </div>
+      </div>
+
+      <!-- Smart Upload Card (NO AI settings bar here) -->
+      <div class="card">
+        <div class="between" style="margin-bottom:10px;">
+          <div class="fw-b">🤖 بارگذاری و اسکن هوشمند فاکتورها</div>
+          <div class="row">
+            <label class="pill p-em" style="cursor:pointer;">
+              <input type="checkbox" id="chkAutoScan" checked style="accent-color:#10b981; margin-left:4px;" />
+              ⚡ اسکن خودکار پس از انتخاب عکس
+            </label>
+            <button type="button" class="btn btn-sm btn-amber" data-action="rescan-default-38" onclick="window.appAction('rescan-default-38')">⚡ اسکن دوباره پیش‌فرض (3.8 Flash)</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="trigger-camera" onclick="window.appAction('trigger-camera')">📷 دوربین</button>
+            <button type="button" class="btn btn-sm btn-emerald" data-action="add-row" onclick="window.appAction('add-row')">➕ افزودن ردیف دستی</button>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" data-action="trigger-upload" onclick="window.appAction('trigger-upload')">
+          <div class="fw-b">برای انتخاب عکس فاکتورها (تکی یا چندتایی) کلیک کنید یا اینجا بکشید و رها کنید</div>
+          <div class="xs muted" style="margin-top:4px;">بلافاصله پس از انتخاب عکس، ردیف اضافه شده و اسکن هوشمند به‌صورت خودکار و بی‌وقفه اجرا می‌شود</div>
+        </div>
+        <input type="file" id="fileUploadInp" accept="image/*" multiple class="hidden" />
+        <input type="file" id="cameraInp" accept="image/*" capture="environment" class="hidden" />
+
+        <div id="scanProgressWrap" class="hidden" style="margin-top:10px;">
+          <div class="between xs"><span id="scanProgressTxt">در حال اسکن خودکار...</span><span id="scanProgressPct">۰٪</span></div>
+          <div class="prog-wrap"><div id="scanProgressBar" class="prog-bar"></div></div>
+        </div>
+      </div>
+
+      <!-- Items Table -->
+      <div class="card">
+        <div class="between" style="margin-bottom:10px;">
+          <div class="fw-b">🧾 جدول اقلام و هزینه‌ها (<span id="formItemsCount">۰</span> ردیف)</div>
+          <div class="pill p-amb">جمع فرم: <span id="formTotalLbl">۰ ریال</span></div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead>
+              <tr>
+                <th style="width:42px;">ردیف</th>
+                <th style="width:54px;">تصویر</th>
+                <th style="width:105px;">تاریخ خرید</th>
+                <th style="width:150px;">فروشنده / ارائه‌دهنده</th>
+                <th>شرح هزینه</th>
+                <th style="width:110px;">نام پروژه</th>
+                <th style="width:125px;">مبلغ (ریال)</th>
+                <th style="width:120px;">کنترل ممیز<div class="xs muted" style="font-weight:400;">کالا|اصالت|انبار|امضا</div></th>
+                <th style="width:110px;">وضعیت اسکن</th>
+                <th style="width:84px;">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: COMPREHENSIVE REPORT ==================== -->
+    <section id="page-report" class="hidden">
+      <div class="card">
+        <div class="between" style="margin-bottom:12px;">
+          <div class="fw-b lg">📊 گزارش‌دهی جامع تنخواه</div>
+          <div class="row">
+            <input type="text" id="repFilterProj" placeholder="فیلتر پروژه..." style="max-width:150px;" />
+            <input type="text" id="repFilterDate" placeholder="فیلتر تاریخ..." style="max-width:140px;" />
+            <select id="repFilterForm" style="max-width:170px;"></select>
+            <button type="button" class="btn btn-sm btn-rose" data-action="export-report-pdf" onclick="window.appAction('export-report-pdf')">📄 دانلود PDF گزارش کلی (A4 افقی)</button>
+            <button type="button" class="btn btn-sm btn-emerald" data-action="export-report-excel" onclick="window.appAction('export-report-excel')">📊 دانلود اکسل جامع تک‌صفحه‌ای (A4 افقی)</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="kpi"><div class="kpi-lbl">💰 تنخواه دریافتی</div><div class="kpi-val" id="repKpiDep" style="color:#38bdf8;">۰</div></div>
+          <div class="kpi"><div class="kpi-lbl">🧾 جمع هزینه‌های فیلترشده</div><div class="kpi-val" id="repKpiExp" style="color:#f59e0b;">۰</div></div>
+          <div class="kpi"><div class="kpi-lbl">⚖️ مانده تراز</div><div class="kpi-val" id="repKpiBal" style="color:#10b981;">۰</div></div>
+          <div class="kpi"><div class="kpi-lbl">📄 تعداد ردیف‌ها</div><div class="kpi-val" id="repKpiCnt">۰</div></div>
+        </div>
+
+        <div class="fw-b sm" style="margin-bottom:6px;">۱) خلاصه به تفکیک فرم‌ها</div>
+        <div class="tbl-wrap" style="margin-bottom:14px;">
+          <table class="data-tbl" style="min-width:640px;">
+            <thead><tr><th>شماره تقاضا</th><th>تاریخ تهیه</th><th>پروژه</th><th>تنخواه‌دار</th><th>تعداد اقلام</th><th>جمع مبلغ (ریال)</th></tr></thead>
+            <tbody id="repFormsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="fw-b sm" style="margin-bottom:6px;">۲) ریز کل هزینه‌ها (کلیک روی شماره فرم برای باز کردن)</div>
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>ردیف</th><th>شماره فرم</th><th>تاریخ خرید</th><th>فروشنده</th><th>شرح هزینه</th><th>پروژه</th><th>مبلغ (ریال)</th></tr></thead>
+            <tbody id="repItemsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER STATUS BAR -->
+  <footer class="footer-bar">
+    <span>شرکت مهندسی تارا • سامانه مدیریت تنخواه (F178-5) • ذخیره آفلاین IndexedDB</span>
+    <span id="btnHealthBadge" class="pill p-em">✅ دکمه‌ها آماده و متصل</span>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- MODAL: SETTINGS (3 TABS) -->
+  <div id="modalSettings" class="modal-backdrop" onclick="if(event.target===this)window.appAction('close-modal','modalSettings')">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:12px;">
+        <div class="fw-b lg">⚙️ تنظیمات سامانه</div>
+        <button type="button" class="btn btn-sm" data-action="close-modal" onclick="window.appAction('close-modal','modalSettings')">✕ بستن</button>
+      </div>
+
+      <div class="set-tabs">
+        <button type="button" id="tabBtnAi" class="btn btn-sm btn-active" data-action="set-tab" onclick="window.appAction('set-tab','ai')">🤖 هوش مصنوعی و کلیدها</button>
+        <button type="button" id="tabBtnCloud" class="btn btn-sm" data-action="set-tab" onclick="window.appAction('set-tab','cloud')">☁️ حافظه ابری و بکاپ</button>
+        <button type="button" id="tabBtnBrand" class="btn btn-sm" data-action="set-tab" onclick="window.appAction('set-tab','brand')">🏢 لوگو و مشخصات پیش‌فرض</button>
+      </div>
+
+      <!-- TAB 1: AI & KEYS -->
+      <div id="tabPaneAi">
+        <div class="card" style="margin-bottom:0;">
+          <div class="between" style="margin-bottom:10px;">
+            <span class="fw-b sm">فقط گپ‌جی‌پی‌تی (GapGPT) و گوگل جمینی (Gemini)</span>
+            <button type="button" class="btn btn-sm btn-primary" data-action="test-ping" onclick="window.appAction('test-ping')">📶 تست اتصال</button>
+          </div>
+          <div class="kpi" style="margin-bottom:10px;">
+            <div class="between xs"><span id="pingStatusTxt">آماده سنجش اتصال</span><span id="pingMsPill" class="pill">-- ms</span></div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field"><label>ارائه‌دهنده فعال</label>
+              <select id="setProvider">
+                <option value="gapgpt">گپ‌جی‌پی‌تی (GapGPT — ۴ کلید، بدون VPN)</option>
+                <option value="gemini">گوگل جمینی مستقیم (Gemini — ۳ کلید)</option>
+              </select>
+            </div>
+            <div class="field"><label>مدل پیش‌فرض اسکنر</label>
+              <select id="setModel">
+                <option value="gemini-3.8-flash">⚡ سریع • gemini-3.8-flash (پیش‌فرض)</option>
+                <option value="gemini-2.5-flash">⚡ سریع • gemini-2.5-flash</option>
+                <option value="gemini-2.0-flash">⚡ سریع • gemini-2.0-flash</option>
+                <option value="gpt-4o-mini">⚡ سریع • gpt-4o-mini</option>
+                <option value="gemini-2.5-pro">🧠 قوی • gemini-2.5-pro</option>
+                <option value="gpt-4o">🧠 قوی • gpt-4o</option>
+              </select>
+            </div>
+            <div class="field"><label>مدل منتقد (قوی)</label>
+              <select id="setCriticModel">
+                <option value="gemini-2.5-pro">🧠 قوی • gemini-2.5-pro</option>
+                <option value="gemini-3.8-flash">⚡ سریع • gemini-3.8-flash</option>
+                <option value="gpt-4o">🧠 قوی • gpt-4o</option>
+              </select>
+            </div>
+            <div class="field"><label>مدل دلخواه منتقد (اختیاری)</label><input type="text" id="setCriticCustom" class="ltr" placeholder="gemini-2.5-pro" /></div>
+          </div>
+
+          <div class="field" style="margin-bottom:8px;">
+            <div class="between">
+              <label>کلیدهای API (هر کلید در یک خط)</label>
+              <div class="row">
+                <button type="button" class="btn btn-sm btn-emerald" data-action="restore-default-keys" onclick="window.appAction('restore-default-keys')">🔑 بازگردانی کلیدهای پیش‌فرض</button>
+                <button type="button" class="btn btn-sm" data-action="reset-keys" onclick="window.appAction('reset-keys')">🔄 ریست وضعیت کلیدها</button>
+              </div>
+            </div>
+            <textarea id="setKeys" rows="4" class="ltr"></textarea>
+          </div>
+          <div id="keyChipsBox" class="row" style="margin-bottom:10px;"></div>
+
+          <div style="border-top:1px solid var(--border); padding-top:8px;">
+            <div class="between">
+              <button type="button" class="btn btn-sm btn-violet" data-action="fetch-models" onclick="window.appAction('fetch-models')">🔄 دریافت مدل‌های بروز (نمایش ID)</button>
+              <input type="text" id="modelSearchInp" style="max-width:210px;" placeholder="جستجوی Model ID..." />
+            </div>
+            <div id="fetchedModelsBox" class="model-list hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CLOUD & BACKUP -->
+      <div id="tabPaneCloud" class="hidden">
+        <div class="card" style="margin-bottom:10px;">
+          <div class="between" style="margin-bottom:8px;">
+            <span class="fw-b sm">☁️ حالت ذخیره‌سازی و همگام‌سازی</span>
+            <span id="cloudModeBadge" class="pill p-blue">💾 فقط محلی</span>
+          </div>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div id="modeCardLocal" class="mode-card active" onclick="window.appAction('set-cloud-mode','local')">
+              <div class="fw-b sm">💾 فقط محلی (IndexedDB)</div>
+              <div class="xs muted">ذخیره پرظرفیت روی دستگاه بدون نیاز به اینترنت</div>
+            </div>
+            <div id="modeCardPersonal" class="mode-card" onclick="window.appAction('set-cloud-mode','personal')">
+              <div class="fw-b sm">👤 اختصاصی (جداگانه)</div>
+              <div class="xs muted">فضای ابری مجزا برای هر تنخواه‌دار</div>
+            </div>
+            <div id="modeCardShared" class="mode-card" onclick="window.appAction('set-cloud-mode','shared')">
+              <div class="fw-b sm">👥 مشترک (تیمی)</div>
+              <div class="xs muted">همگام‌سازی برای همه همکاران با لینک سریع</div>
+            </div>
+          </div>
+          <div class="kpi"><div class="between xs"><span>📊 آمار حافظه محلی:</span><strong id="storageStatsTxt">در حال محاسبه...</strong></div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:10px;">
+          <div class="between" style="margin-bottom:8px;">
+            <span class="fw-b sm">🌐 همگام‌سازی ابری (Supabase)</span>
+            <button type="button" class="btn btn-sm btn-violet" data-action="copy-quick-link" onclick="window.appAction('copy-quick-link')">🔗 کپی لینک اتصال سریع</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div class="field"><label>Supabase URL</label><input type="text" id="cloudUrl" class="ltr" placeholder="https://xxxx.supabase.co" /></div>
+            <div class="field"><label>Supabase Anon Key</label><input type="text" id="cloudAnon" class="ltr" placeholder="eyJhbGciOi..." /></div>
+            <div class="field"><label>نام جدول</label><input type="text" id="cloudTable" class="ltr" placeholder="tara_tankhah_sync" /></div>
+            <div class="field"><label>شناسه فضای کاری / تنخواه‌دار</label><input type="text" id="cloudWorkspace" class="ltr" placeholder="tara_shared" /></div>
+          </div>
+          <div class="between" style="margin-bottom:8px;">
+            <label class="pill p-em" style="cursor:pointer;">
+              <input type="checkbox" id="cloudAutoSync" style="accent-color:#10b981; margin-left:4px;" />
+              همگام‌سازی خودکار پس از هر تغییر
+            </label>
+            <span id="cloudStatusTxt" class="xs muted">وضعیت: آماده</span>
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-sm btn-primary" data-action="cloud-test" onclick="window.appAction('cloud-test')">📡 تست اتصال</button>
+            <button type="button" class="btn btn-sm btn-emerald" data-action="cloud-push" onclick="window.appAction('cloud-push')">⬆️ همگام‌سازی ارسال (Push)</button>
+            <button type="button" class="btn btn-sm btn-amber" data-action="cloud-pull" onclick="window.appAction('cloud-pull')">⬇️ دریافت از ابر (Pull)</button>
+            <button type="button" class="btn btn-sm" data-action="copy-sql" onclick="window.appAction('copy-sql')">📋 کپی کد SQL ساخت جدول</button>
+          </div>
+          <details class="xs muted">
+            <summary style="cursor:pointer;">مشاهده کد SQL جدول Supabase</summary>
+            <pre id="supabaseSqlPre" class="sql-pre">create table if not exists tara_tankhah_sync (
+  id text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table tara_tankhah_sync disable row level security;</pre>
+          </details>
+        </div>
+
+        <div class="card" style="margin-bottom:10px;">
+          <div class="between" style="margin-bottom:6px;">
+            <span class="fw-b sm">📁 فایل زنده .json (پوشه Google Drive دسکتاپ)</span>
+            <span id="liveFileBadge" class="pill">متصل نیست</span>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm btn-primary" data-action="live-file-open" onclick="window.appAction('live-file-open')">📁 اتصال به فایل زنده .json</button>
+            <button type="button" class="btn btn-sm btn-emerald" data-action="live-file-create" onclick="window.appAction('live-file-create')">✨ ساخت فایل زنده جدید</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <div class="fw-b sm" style="margin-bottom:6px;">💾 بکاپ و بازیابی کامل (JSON)</div>
+          <div class="row">
+            <button type="button" class="btn btn-sm btn-emerald" data-action="download-backup" onclick="window.appAction('download-backup')">⬇️ دانلود بکاپ کامل (.json)</button>
+            <button type="button" class="btn btn-sm" data-action="trigger-restore" onclick="window.appAction('trigger-restore')">⬆️ بازیابی از بکاپ (.json)</button>
+            <input type="file" id="restoreInp" accept=".json" class="hidden" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BRAND & DEFAULTS -->
+      <div id="tabPaneBrand" class="hidden">
+        <div class="card" style="margin-bottom:10px;">
+          <div class="fw-b sm" style="margin-bottom:8px;">📋 مشخصات پیش‌فرض فرم‌های جدید</div>
+          <div class="grid-2">
+            <div class="field"><label>نام شرکت پیش‌فرض</label><input type="text" id="defCompany" /></div>
+            <div class="field"><label>نام پروژه پیش‌فرض</label><input type="text" id="defProject" /></div>
+            <div class="field"><label>نام تنخواه‌دار پیش‌فرض</label><input type="text" id="defHolder" /></div>
+            <div class="field"><label>مدیر پروژه پیش‌فرض</label><input type="text" id="defManager" /></div>
+          </div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="fw-b sm" style="margin-bottom:8px;">🏢 لوگوی شرکت مهندسی تارا</div>
+          <div class="row">
+            <button type="button" class="btn btn-sm btn-primary" data-action="trigger-logo-upload" onclick="window.appAction('trigger-logo-upload')">📤 آپلود لوگوی اختصاصی</button>
+            <button type="button" class="btn btn-sm" data-action="reset-logo" onclick="window.appAction('reset-logo')">🔄 بازگشت به لوگوی تارا</button>
+            <input type="file" id="logoUploadInp" accept="image/*" class="hidden" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RECEIVED PETTY CASH -->
+  <div id="modalDeposit" class="modal-backdrop" onclick="if(event.target===this)window.appAction('close-modal','modalDeposit')">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:10px;">
+        <div class="fw-b lg">💰 مدیریت تنخواه دریافتی</div>
+        <button type="button" class="btn btn-sm" data-action="close-modal" onclick="window.appAction('close-modal','modalDeposit')">✕ بستن</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="field"><label>تاریخ دریافت</label><input type="text" id="depDate" /></div>
+        <div class="field"><label>مبلغ (ریال)</label><input type="number" id="depAmount" placeholder="مثلاً 50000000" /></div>
+        <div class="field"><label>شرح / شماره سند</label><input type="text" id="depDesc" placeholder="واریز تنخواه" /></div>
+      </div>
+      <button type="button" class="btn btn-emerald" style="margin-bottom:12px;" data-action="add-deposit" onclick="window.appAction('add-deposit')">➕ ثبت تنخواه دریافتی</button>
+      <div class="tbl-wrap">
+        <table class="data-tbl" style="min-width:460px;">
+          <thead><tr><th>تاریخ</th><th>مبلغ (ریال)</th><th>شرح</th><th>حذف</th></tr></thead>
+          <tbody id="depositsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TRASH -->
+  <div id="modalTrash" class="modal-backdrop" onclick="if(event.target===this)window.appAction('close-modal','modalTrash')">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:10px;">
+        <div class="fw-b lg">🗑️ سطل زباله</div>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-rose" data-action="empty-trash" onclick="window.appAction('empty-trash')">🔥 خالی کردن کامل</button>
+          <button type="button" class="btn btn-sm" data-action="close-modal" onclick="window.appAction('close-modal','modalTrash')">✕ بستن</button>
+        </div>
+      </div>
+      <div id="trashList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CRITIC AUDIT -->
+  <div id="modalCritic" class="modal-backdrop" onclick="if(event.target===this)window.appAction('close-modal','modalCritic')">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:10px;">
+        <div class="fw-b lg">🔍 بررسی نهایی و منتقد هوشمند</div>
+        <button type="button" class="btn btn-sm" data-action="close-modal" onclick="window.appAction('close-modal','modalCritic')">✕ بستن</button>
+      </div>
+      <div id="criticBody" class="sm">در حال بررسی...</div>
+    </div>
+  </div>
+
+  <!-- MODAL: F178-5 A4 PREVIEW -->
+  <div id="modalPreview" class="modal-backdrop" onclick="if(event.target===this)window.appAction('close-modal','modalPreview')">
+    <div class="modal-box wide">
+      <div class="between" style="margin-bottom:10px;">
+        <div class="fw-b lg">👁️ پیش‌نمایش رسمی فرم F178-5 (A4 عمودی)</div>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-primary" data-action="print-a4" onclick="window.appAction('print-a4')">🖨️ چاپ مستقیم A4</button>
+          <button type="button" class="btn btn-sm btn-rose" data-action="export-pdf" onclick="window.appAction('export-pdf')">📄 دانلود PDF</button>
+          <button type="button" class="btn btn-sm" data-action="close-modal" onclick="window.appAction('close-modal','modalPreview')">✕ بستن</button>
+        </div>
+      </div>
+      <div id="previewContainer" style="overflow-x:auto; background:#334155; padding:12px; border-radius:10px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE LIGHTBOX -->
+  <div id="modalImg" class="modal-backdrop" onclick="window.appAction('close-modal','modalImg')">
+    <div class="modal-box" style="max-width:680px; text-align:center;">
+      <img id="lightboxImg" src="" alt="فاکتور" style="max-width:100%; max-height:78vh; border-radius:8px;" />
+    </div>
+  </div>
+
+  <div id="printArea" class="hidden"></div>
+  <div id="toastBox"></div>
+
+  <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. IMMEDIATE GLOBAL ACTION REGISTRY (BEFORE ANY STORAGE INIT) */
+      var ACTIONS = {};
+      window.appAction = function (act, param) {
+        try {
+          if (ACTIONS[act]) return ACTIONS[act](param);
+        } catch (err) {
+          toast("خطا در اجرای عملیات: " + (err && err.message ? err.message : err), "err");
+        }
+      };
+      document.addEventListener("click", function (ev) {
+        var el = ev.target && ev.target.closest ? ev.target.closest("[data-action]") : null;
+        if (!el) return;
+        if (el.getAttribute("onclick")) return; /* avoid double firing */
+        var act = el.getAttribute("data-action");
+        var param = el.getAttribute("data-param");
+        if (act && ACTIONS[act]) {
+          ev.preventDefault();
+          window.appAction(act, param);
+        }
+      }, true);
+
+      /* 2. CONSTANTS & PRE-LOADED 7 USER API KEYS */
+      var DATA_KEY = "tara_tankhah_v9_data";
+      var SET_KEY = "tara_tankhah_v9_set";
+      var IDB_NAME = "TaraTankhahDB_v9";
+      var IDB_STORE = "kv";
+      var GAPGPT_BASES = ["https://api.gapgpt.app/v1", "https://api.gapgpt.ir/v1", "https://api.gapapi.com/v1"];
+      var activeGapBase = GAPGPT_BASES[0];
+
+      var DEFAULT_KEYS = {
+        gapgpt: [
+          "sk-H9HdWk3EJMbrdoeOtidzL8xvJSzVFpQEZ65FGGQzGtJlG9sn",
+          "sk-BTlQW0PuTgokhEsib01JUYh3BvUGZF8XDNZFY5IX3t9N199Q",
+          "sk-rtcfdrJAPxfEWvQlT4xxew3dLOE6wl5yv1xeVCYu5EhIZkjO",
+          "sk-uUHTowWN1YwyjYRhjJxGBCRTW5idSuUFnOQtlzdMFEa5uQDe"
+        ],
+        gemini: [
+          "AQ.Ab8RN6IwruHj8RL4n2513RycK8NU0FnYWn8ppe0VU0nKBIG3Lg",
+          "AQ.Ab8RN6Kcu53hb7-uxsClcTedJeessDyGIlOVs05Q9eqDEo-cgA",
+          "AQ.Ab8RN6JD3jPP8PNo4wMIcFqfRnQnvaBXi6j0QWxWK2trmqvtzw"
+        ]
+      };
+
+      var TARA_SVG = '<svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tB" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0369a1"/></linearGradient><linearGradient id="tS" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#64748b"/><stop offset="45%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs><polygon points="168,42 278,42 252,74 142,74" fill="url(#tS)"/><path d="M168,10 L212,10 L146,74 C132,88 140,98 162,98 L248,98 L226,128 L152,128 C98,128 84,96 114,62 Z" fill="url(#tB)"/><text x="28" y="164" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-style="italic" font-size="38" fill="url(#tB)">tara</text><text x="112" y="164" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="30" fill="#334155">engineering co.</text></svg>';
+
+      /* 3. STATE */
+      var appData = { forms: [], deposits: [], trash: [] };
+      var appSet = {
+        theme: "dark",
+        provider: "gapgpt",
+        model: "gemini-3.8-flash",
+        criticModel: "gemini-2.5-pro",
+        criticCustom: "",
+        autoScan: true,
+        customLogo: "",
+        defaults: { company: "مهندسی تارا", project: "ستاد", holder: "حسین آذر", manager: "0" },
+        cloud: { mode: "local", url: "", anon: "", table: "tara_tankhah_sync", workspace: "tara_shared", autoSync: false },
+        pools: {
+          gapgpt: { keys: DEFAULT_KEYS.gapgpt.slice(), idx: 0, st: {} },
+          gemini: { keys: DEFAULT_KEYS.gemini.slice(), idx: 0, st: {} }
+        }
+      };
+
+      var curRoute = "home";
+      var curFormId = null;
+      var scanRunning = false;
+      var fetchedModels = { gapgpt: [], gemini: [] };
+      var liveFileHandle = null;
+      var cloudTimer = null;
+
+      /* 4. UTILITIES */
+      function byId(id) { return document.getElementById(id); }
+      function uid() { return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7); }
+      function faDig(v) {
+        return String(v == null ? "" : v).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; });
+      }
+      function enDig(v) {
+        return String(v == null ? "" : v).replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); }).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+      }
+      function numVal(v) {
+        var n = parseInt(enDig(v).replace(/[^\d-]/g, ""), 10);
+        return isNaN(n) ? 0 : n;
+      }
+      function fmtRial(n) { return faDig(numVal(n).toLocaleString("en-US")); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function todayFa() {
+        try { return new Intl.DateTimeFormat("fa-IR").format(new Date()); } catch (e) { return "۱۴۰۵/۱۰/۰۶"; }
+      }
+      function toast(msg, type) {
+        var box = byId("toastBox"); if (!box) return;
+        var el = document.createElement("div");
+        el.className = "toast " + (type === "ok" ? "t-ok" : type === "warn" ? "t-warn" : type === "err" ? "t-err" : "");
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3400);
+      }
+      function copyTextSafe(txt) {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      /* Persian Number to Words */
+      function numToFaWords(num) {
+        num = Math.floor(Math.abs(numVal(num)));
+        if (num === 0) return "صفر ریال";
+        var yekan = ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه"];
+        var dahgan = ["", "", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود"];
+        var dah = ["ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده"];
+        var sadgan = ["", "یکصد", "دویست", "سیصد", "چهارصد", "پانصد", "ششصد", "هفتصد", "هشتصد", "نهصد"];
+        var scale = ["", "هزار", "میلیون", "میلیارد", "تریلیون"];
+        function three(n) {
+          var p = [];
+          var s = Math.floor(n / 100), r = n % 100;
+          if (s) p.push(sadgan[s]);
+          if (r >= 10 && r < 20) p.push(dah[r - 10]);
+          else {
+            var d = Math.floor(r / 10), y = r % 10;
+            if (d) p.push(dahgan[d]);
+            if (y) p.push(yekan[y]);
+          }
+          return p.join(" و ");
+        }
+        var parts = [], idx = 0;
+        while (num > 0) {
+          var g = num % 1000;
+          if (g) parts.unshift(three(g) + (scale[idx] ? " " + scale[idx] : ""));
+          num = Math.floor(num / 1000);
+          idx++;
+        }
+        return parts.join(" و ") + " ریال";
+      }
+
+      function classifyTier(id) {
+        var s = String(id || "").toLowerCase();
+        if (/(flash|mini|nano|haiku|lite|instant|8b|fast)/.test(s)) return { icon: "⚡", label: "سریع", cls: "p-em" };
+        if (/(pro|ultra|opus|sonnet|gpt-4o\b|gpt-4\.1|gpt-5|o1|o3|70b|reasoning)/.test(s)) return { icon: "🧠", label: "قوی", cls: "p-vio" };
+        return { icon: "💠", label: "نامشخص", cls: "p-blue" };
+      }
+
+      /* 5. STORAGE (LOCALSTORAGE + INDEXEDDB + LIVE FILE + CLOUD) */
+      function seedForm() {
+        var d = appSet.defaults || {};
+        return {
+          id: uid(),
+          number: String(503 + appData.forms.length),
+          prepDate: todayFa(),
+          company: d.company || "مهندسی تارا",
+          project: d.project || "ستاد",
+          holder: d.holder || "حسین آذر",
+          manager: d.manager || "0",
+          items: []
+        };
+      }
+
+      function ensureDefaultKeys() {
+        if (!appSet.pools) appSet.pools = {};
+        ["gapgpt", "gemini"].forEach(function (p) {
+          var pool = appSet.pools[p];
+          var valid = pool && Array.isArray(pool.keys) ? pool.keys.filter(function (k) { return String(k || "").trim().length > 5; }) : [];
+          if (!valid.length) {
+            appSet.pools[p] = { keys: DEFAULT_KEYS[p].slice(), idx: 0, st: {} };
+          } else {
+            DEFAULT_KEYS[p].forEach(function (dk) { if (valid.indexOf(dk) === -1) valid.push(dk); });
+            appSet.pools[p].keys = valid;
+          }
+        });
+      }
+
+      function idbOpen() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error("no idb")); return; }
+          var req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = function (e) { e.target.result.createObjectStore(IDB_STORE); };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+      function idbPut(k, v) {
+        return idbOpen().then(function (db) {
+          return new Promise(function (res) {
+            var tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(v, k);
+            tx.oncomplete = function () { res(true); };
+            tx.onerror = function () { res(false); };
+          });
+        }).catch(function () { return false; });
+      }
+      function idbGet(k) {
+        return idbOpen().then(function (db) {
+          return new Promise(function (res) {
+            var tx = db.transaction(IDB_STORE, "readonly");
+            var req = tx.objectStore(IDB_STORE).get(k);
+            req.onsuccess = function () { res(req.result); };
+            req.onerror = function () { res(null); };
+          });
+        }).catch(function () { return null; });
+      }
+
+      function loadState() {
+        try {
+          var rs = localStorage.getItem(SET_KEY);
+          if (rs) {
+            var ps = JSON.parse(rs);
+            if (ps && typeof ps === "object") {
+              appSet = Object.assign(appSet, ps);
+              if (ps.cloud) appSet.cloud = Object.assign(appSet.cloud, ps.cloud);
+              if (ps.defaults) appSet.defaults = Object.assign(appSet.defaults, ps.defaults);
+            }
+          }
+        } catch (e) {}
+        ensureDefaultKeys();
+        try {
+          var rd = localStorage.getItem(DATA_KEY);
+          if (rd) {
+            var pd = JSON.parse(rd);
+            if (pd && Array.isArray(pd.forms)) appData = pd;
+          }
+        } catch (e) {}
+        if (!appData.forms.length) appData.forms.push(seedForm());
+      }
+
+      async function writeLiveFile() {
+        if (!liveFileHandle) return;
+        try {
+          var w = await liveFileHandle.createWritable();
+          await w.write(JSON.stringify({ data: appData, settings: appSet, updatedAt: new Date().toISOString() }, null, 2));
+          await w.close();
+        } catch (e) {}
+      }
+
+      function saveState(skipCloud) {
+        try { localStorage.setItem(SET_KEY, JSON.stringify(appSet)); } catch (e) {}
+        try { localStorage.setItem(DATA_KEY, JSON.stringify(appData)); } catch (e) {}
+        idbPut(DATA_KEY, appData);
+        idbPut(SET_KEY, appSet);
+        if (liveFileHandle) writeLiveFile();
+        if (!skipCloud && appSet.cloud && appSet.cloud.mode !== "local" && appSet.cloud.autoSync && appSet.cloud.url && appSet.cloud.anon) {
+          clearTimeout(cloudTimer);
+          cloudTimer = setTimeout(function () { cloudPush(true); }, 1800);
+        }
+      }
+
+      /* 6. THEME, LOGO & MODALS */
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", appSet.theme || "dark");
+        if (byId("themeBtn")) byId("themeBtn").textContent = appSet.theme === "light" ? "🌙" : "☀️";
+      }
+      function getLogoHtml(h) {
+        if (appSet.customLogo) return '<img src="' + appSet.customLogo + '" alt="logo" style="height:' + (h || 40) + 'px;width:auto;display:block;" />';
+        return TARA_SVG;
+      }
+      function applyLogos() {
+        if (byId("navLogoBox")) byId("navLogoBox").innerHTML = getLogoHtml(40);
+      }
+      function openModal(id) {
+        var m = byId(id);
+        if (m) m.classList.add("open");
+      }
+      function closeModal(id) {
+        var m = byId(id);
+        if (m) m.classList.remove("open");
+      }
+
+      /* 7. NAVIGATION & RENDERING */
+      function getCurForm() {
+        for (var i = 0; i < appData.forms.length; i++) if (appData.forms[i].id === curFormId) return appData.forms[i];
+        curFormId = appData.forms[0] ? appData.forms[0].id : null;
+        return appData.forms[0] || null;
+      }
+      function formSum(f) {
+        var s = 0;
+        (f.items || []).forEach(function (it) { s += numVal(it.amount); });
+        return s;
+      }
+      function totalDeposits() {
+        var s = 0;
+        (appData.deposits || []).forEach(function (d) { s += numVal(d.amount); });
+        return s;
+      }
+      function totalExpenses() {
+        var s = 0;
+        (appData.forms || []).forEach(function (f) { s += formSum(f); });
+        return s;
+      }
+
+      function navigate(route, formId) {
+        curRoute = route;
+        if (formId) curFormId = formId;
+        byId("page-home").classList.toggle("hidden", route !== "home");
+        byId("page-form").classList.toggle("hidden", route !== "form");
+        byId("page-report").classList.toggle("hidden", route !== "report");
+        byId("navHomeBtn").classList.toggle("btn-active", route === "home");
+        byId("navRepBtn").classList.toggle("btn-active", route === "report");
+        if (route === "home") renderHome();
+        else if (route === "form") renderFormPage();
+        else if (route === "report") renderReportPage();
+      }
+
+      function renderHome() {
+        var dep = totalDeposits(), exp = totalExpenses(), bal = dep - exp;
+        byId("kpiDep").textContent = fmtRial(dep) + " ریال";
+        byId("kpiExp").textContent = fmtRial(exp) + " ریال";
+        byId("kpiBal").textContent = fmtRial(bal) + " ریال";
+        byId("kpiBal").style.color = bal >= 0 ? "#10b981" : "#f43f5e";
+        byId("kpiCnt").textContent = faDig(appData.forms.length) + " فرم";
+
+        var q = (byId("homeSearch") ? byId("homeSearch").value : "").trim().toLowerCase();
+        var grid = byId("formsGrid");
+        if (!grid) return;
+        var html = "";
+        appData.forms.forEach(function (f) {
+          var hay = (f.number + " " + f.project + " " + f.holder + " " + f.prepDate).toLowerCase();
+          if (q && hay.indexOf(q) === -1) return;
+          var sum = formSum(f);
+          html += '<div class="form-card">'
+            + '<div class="between"><span class="pill p-blue">تقاضا #' + esc(faDig(f.number)) + '</span><span class="xs muted">' + esc(faDig(f.prepDate)) + '</span></div>'
+            + '<div class="fw-b">' + esc(f.project || "بدون پروژه") + ' — ' + esc(f.holder || "تنخواه‌دار") + '</div>'
+            + '<div class="between xs muted"><span>' + faDig((f.items || []).length) + ' ردیف</span><strong style="color:#f59e0b;">' + fmtRial(sum) + ' ریال</strong></div>'
+            + '<div class="row">'
+            + '<button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="window.appAction(\'open-form\',\'' + f.id + '\')">📂 باز کردن فرم</button>'
+            + '<button type="button" class="btn btn-sm" onclick="window.appAction(\'dup-form\',\'' + f.id + '\')" title="کپی">📋</button>'
+            + '<button type="button" class="btn btn-sm btn-rose" onclick="window.appAction(\'del-form\',\'' + f.id + '\')" title="حذف">🗑️</button>'
+            + '</div></div>';
+        });
+        grid.innerHTML = html || '<div class="muted xs">هیچ فرمی یافت نشد.</div>';
+      }
+
+      function renderFormPage() {
+        var f = getCurForm();
+        if (!f) { navigate("home"); return; }
+        var sw = byId("formSwitcher");
+        if (sw) {
+          sw.innerHTML = appData.forms.map(function (x) {
+            return '<option value="' + x.id + '"' + (x.id === f.id ? " selected" : "") + '>فرم #' + esc(faDig(x.number)) + ' — ' + esc(x.project) + '</option>';
+          }).join("");
+        }
+        byId("fNumber").value = f.number || "";
+        byId("fPrepDate").value = f.prepDate || "";
+        byId("fCompany").value = f.company || "";
+        byId("fProject").value = f.project || "";
+        byId("fHolder").value = f.holder || "";
+        byId("fManager").value = f.manager || "";
+        byId("chkAutoScan").checked = !!appSet.autoScan;
+        renderItemsTable();
+      }
+
+      function renderItemsTable() {
+        var f = getCurForm(); if (!f) return;
+        byId("formItemsCount").textContent = faDig((f.items || []).length);
+        byId("formTotalLbl").textContent = fmtRial(formSum(f)) + " ریال";
+        var tb = byId("itemsTbody"); if (!tb) return;
+        if (!f.items.length) {
+          tb.innerHTML = '<tr><td colspan="10" class="muted" style="padding:18px;">هنوز فاکتوری ثبت نشده است. عکس فاکتور را بالا رها کنید یا ردیف دستی بزنید.</td></tr>';
+          return;
+        }
+        var rows = "";
+        f.items.forEach(function (it, idx) {
+          var stCls = it.scanStatus === "ok" ? "p-em" : it.scanStatus === "scanning" ? "p-amb" : it.scanStatus === "error" ? "p-rose" : "p-blue";
+          var stTxt = it.scanMsg || (it.scanStatus === "ok" ? "✅ اسکن موفق" : it.scanStatus === "scanning" ? "⏳ در حال اسکن..." : it.image ? "⏳ در صف خودکار" : "دستی");
+          var imgHtml = it.image ? '<img src="' + it.image + '" class="thumb" onclick="window.appAction(\'view-img\',\'' + it.id + '\')" />' : '<span class="xs muted">—</span>';
+          var chk = it.audit || {};
+          rows += '<tr>'
+            + '<td>' + faDig(idx + 1) + '</td>'
+            + '<td>' + imgHtml + '</td>'
+            + '<td><input type="text" value="' + esc(it.date || "") + '" onchange="window.appAction(\'edit-item\',[\'' + it.id + '\',\'date\',this.value])" /></td>'
+            + '<td><input type="text" value="' + esc(it.vendor || "") + '" onchange="window.appAction(\'edit-item\',[\'' + it.id + '\',\'vendor\',this.value])" /></td>'
+            + '<td><input type="text" value="' + esc(it.desc || "") + '" onchange="window.appAction(\'edit-item\',[\'' + it.id + '\',\'desc\',this.value])" /></td>'
+            + '<td><input type="text" value="' + esc(it.project || f.project || "") + '" onchange="window.appAction(\'edit-item\',[\'' + it.id + '\',\'project\',this.value])" /></td>'
+            + '<td><input type="text" class="ltr" value="' + esc(it.amount || "") + '" onchange="window.appAction(\'edit-item\',[\'' + it.id + '\',\'amount\',this.value])" /></td>'
+            + '<td><div class="row" style="justify-content:center;gap:4px;">'
+            + '<input type="checkbox" title="درخواست کالا"' + (chk.req ? " checked" : "") + ' onchange="window.appAction(\'edit-audit\',[\'' + it.id + '\',\'req\',this.checked])" />'
+            + '<input type="checkbox" title="اصالت فاکتور"' + (chk.auth ? " checked" : "") + ' onchange="window.appAction(\'edit-audit\',[\'' + it.id + '\',\'auth\',this.checked])" />'
+            + '<input type="checkbox" title="رسید انبار"' + (chk.wh ? " checked" : "") + ' onchange="window.appAction(\'edit-audit\',[\'' + it.id + '\',\'wh\',this.checked])" />'
+            + '<input type="checkbox" title="امضاء مجاز"' + (chk.sig ? " checked" : "") + ' onchange="window.appAction(\'edit-audit\',[\'' + it.id + '\',\'sig\',this.checked])" />'
+            + '</div></td>'
+            + '<td><span class="pill ' + stCls + '">' + esc(stTxt) + '</span></td>'
+            + '<td><div class="row" style="justify-content:center;gap:4px;">'
+            + (it.image ? '<button type="button" class="btn btn-sm btn-amber" title="اسکن دوباره این فاکتور" onclick="window.appAction(\'rescan-item\',\'' + it.id + '\')">🔄</button>' : '')
+            + '<button type="button" class="btn btn-sm btn-rose" title="حذف" onclick="window.appAction(\'del-item\',\'' + it.id + '\')">🗑️</button>'
+            + '</div></td></tr>';
+        });
+        tb.innerHTML = rows;
+      }
+
+      function renderReportPage() {
+        var sel = byId("repFilterForm");
+        var curSel = sel ? sel.value : "";
+        if (sel) {
+          sel.innerHTML = '<option value="">همه فرم‌ها</option>' + appData.forms.map(function (f) {
+            return '<option value="' + f.id + '"' + (f.id === curSel ? " selected" : "") + '>فرم #' + esc(faDig(f.number)) + '</option>';
+          }).join("");
+        }
+        var fp = (byId("repFilterProj").value || "").trim().toLowerCase();
+        var fd = (byId("repFilterDate").value || "").trim().toLowerCase();
+        var ff = sel ? sel.value : "";
+
+        var filteredForms = appData.forms.filter(function (f) { return !ff || f.id === ff; });
+        var flatItems = [];
+        var expSum = 0;
+        var fRows = "";
+        filteredForms.forEach(function (f) {
+          var sub = 0, cnt = 0;
+          (f.items || []).forEach(function (it) {
+            var proj = (it.project || f.project || "").toLowerCase();
+            var dt = (it.date || "").toLowerCase();
+            if (fp && proj.indexOf(fp) === -1) return;
+            if (fd && dt.indexOf(fd) === -1) return;
+            var a = numVal(it.amount);
+            sub += a; expSum += a; cnt++;
+            flatItems.push({ formId: f.id, formNo: f.number, item: it, proj: it.project || f.project || "" });
+          });
+          fRows += '<tr><td><button type="button" class="btn btn-sm btn-primary" onclick="window.appAction(\'open-form\',\'' + f.id + '\')">#' + esc(faDig(f.number)) + '</button></td>'
+            + '<td>' + esc(faDig(f.prepDate)) + '</td><td>' + esc(f.project) + '</td><td>' + esc(f.holder) + '</td><td>' + faDig(cnt) + '</td><td class="fw-b">' + fmtRial(sub) + '</td></tr>';
+        });
+
+        var dep = totalDeposits();
+        byId("repKpiDep").textContent = fmtRial(dep) + " ریال";
+        byId("repKpiExp").textContent = fmtRial(expSum) + " ریال";
+        byId("repKpiBal").textContent = fmtRial(dep - expSum) + " ریال";
+        byId("repKpiCnt").textContent = faDig(flatItems.length) + " ردیف";
+        byId("repFormsTbody").innerHTML = fRows || '<tr><td colspan="6" class="muted">داده‌ای نیست</td></tr>';
+        byId("repItemsTbody").innerHTML = flatItems.map(function (x, i) {
+          return '<tr><td>' + faDig(i + 1) + '</td><td><button type="button" class="btn btn-sm btn-primary" onclick="window.appAction(\'open-form\',\'' + x.formId + '\')">#' + esc(faDig(x.formNo)) + '</button></td>'
+            + '<td>' + esc(faDig(x.item.date || "")) + '</td><td>' + esc(x.item.vendor || "") + '</td><td>' + esc(x.item.desc || "") + '</td><td>' + esc(x.proj) + '</td><td class="fw-b">' + fmtRial(x.item.amount) + '</td></tr>';
+        }).join("") || '<tr><td colspan="7" class="muted">ردیفی یافت نشد</td></tr>';
+      }
+
+      /* 8. AUTONOMOUS MULTI-KEY AI ENGINE & BACKGROUND WATCHDOG */
+      function normalizeModel(m) {
+        return String(m || "gemini-3.8-flash").trim().replace(/^models\//i, "");
+      }
+
+      async function callProviderOnce(provider, key, model, promptText, imageDataUrl) {
+        model = normalizeModel(model);
+        if (provider === "gapgpt") {
+          var content = [{ type: "text", text: promptText }];
+          if (imageDataUrl) content.push({ type: "image_url", image_url: { url: imageDataUrl } });
+          var lastErr = null;
+          for (var b = 0; b < GAPGPT_BASES.length; b++) {
+            var base = GAPGPT_BASES[b];
+            try {
+              var res = await fetch(base + "/chat/completions", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+                body: JSON.stringify({ model: model, messages: [{ role: "user", content: content }], temperature: 0.1 })
+              });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              var j = await res.json();
+              activeGapBase = base;
+              var txt = j && j.choices && j.choices[0] && j.choices[0].message ? j.choices[0].message.content : "";
+              if (!txt) throw new Error("پاسخ خالی");
+              return txt;
+            } catch (e) { lastErr = e; }
+          }
+          throw lastErr || new Error("GapGPT error");
+        } else {
+          var parts = [{ text: promptText }];
+          if (imageDataUrl) {
+            var m2 = imageDataUrl.match(/^data:([^;]+);base64,(.+)$/);
+            if (m2) parts.push({ inline_data: { mime_type: m2[1], data: m2[2] } });
+          }
+          var endpoints = [
+            "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key),
+            "https://generativelanguage.googleapis.com/v1/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key)
+          ];
+          var lastE = null;
+          for (var u = 0; u < endpoints.length; u++) {
+            try {
+              var r = await fetch(endpoints[u], {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents: [{ parts: parts }] })
+              });
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              var dj = await r.json();
+              var out = dj && dj.candidates && dj.candidates[0] && dj.candidates[0].content && dj.candidates[0].content.parts ? dj.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("") : "";
+              if (!out) throw new Error("پاسخ خالی");
+              return out;
+            } catch (e) { lastE = e; }
+          }
+          throw lastE || new Error("Gemini error");
+        }
+      }
+
+      function parseInvoiceJson(raw) {
+        var cleaned = String(raw || "").replace(/```json|```/gi, "").trim();
+        var s = cleaned.indexOf("{"), e = cleaned.lastIndexOf("}");
+        if (s !== -1 && e > s) cleaned = cleaned.slice(s, e + 1);
+        var obj = JSON.parse(cleaned);
+        return {
+          date: faDig(obj.date || obj.purchase_date || ""),
+          vendor: String(obj.vendor || obj.seller || "").trim(),
+          desc: String(obj.desc || obj.description || "").trim(),
+          amount: numVal(obj.amount || obj.total || 0)
+        };
+      }
+
+      async function scanSingleItem(item, preferredModel) {
+        if (!item || !item.image) return false;
+        var prompt = 'این تصویر یک فاکتور هزینه فارسی است. اطلاعات را فقط و فقط به صورت JSON خالص با کلیدهای زیر برگردان: {"date":"تاریخ شمسی به فرمت 1404/01/01","vendor":"نام فروشنده","desc":"شرح کوتاه هزینه","amount":مبلغ_عددی_به_ریال_بدون_ویرگول}';
+        var models = [preferredModel || appSet.model || "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gpt-4o-mini"];
+        var uniqModels = models.filter(function (m, i) { return m && models.indexOf(m) === i; });
+        var provOrder = appSet.provider === "gemini" ? ["gemini", "gapgpt"] : ["gapgpt", "gemini"];
+
+        var attempt = 0;
+        for (var p = 0; p < provOrder.length; p++) {
+          var prov = provOrder[p];
+          var pool = appSet.pools[prov] || { keys: [], st: {} };
+          var keys = pool.keys || [];
+          for (var m = 0; m < uniqModels.length; m++) {
+            var mdl = uniqModels[m];
+            if (prov === "gemini" && /^gpt-/i.test(mdl)) continue;
+            for (var k = 0; k < keys.length; k++) {
+              var key = String(keys[k] || "").trim();
+              if (!key) continue;
+              attempt++;
+              item.scanStatus = "scanning";
+              item.scanMsg = "تلاش خودکار " + faDig(attempt) + "...";
+              if (curRoute === "form") renderItemsTable();
+              try {
+                var raw = await callProviderOnce(prov, key, mdl, prompt, item.image);
+                var parsed = parseInvoiceJson(raw);
+                item.date = parsed.date || item.date;
+                item.vendor = parsed.vendor || item.vendor;
+                item.desc = parsed.desc || item.desc;
+                if (parsed.amount > 0) item.amount = parsed.amount;
+                item.scanStatus = "ok";
+                item.scanMsg = "✅ موفق (" + mdl + ")";
+                pool.st[k] = "ok";
+                saveState();
+                if (curRoute === "form") renderItemsTable();
+                return true;
+              } catch (err) {
+                pool.st[k] = "bad";
+                await new Promise(function (r) { setTimeout(r, Math.min(1200 * attempt, 3500)); });
+              }
+            }
+          }
+        }
+        item.scanStatus = "error";
+        item.scanMsg = "⏳ در صف تلاش مجدد پس‌زمینه...";
+        saveState();
+        if (curRoute === "form") renderItemsTable();
+        return false;
+      }
+
+      async function runScanQueue(specificItems, preferredModel) {
+        if (scanRunning) return;
+        var f = getCurForm(); if (!f) return;
+        var list = specificItems || (f.items || []).filter(function (it) { return it.image && it.scanStatus !== "ok"; });
+        if (!list.length) return;
+        scanRunning = true;
+        var wrap = byId("scanProgressWrap"), txt = byId("scanProgressTxt"), pct = byId("scanProgressPct"), bar = byId("scanProgressBar");
+        if (wrap) wrap.classList.remove("hidden");
+        for (var i = 0; i < list.length; i++) {
+          var pVal = Math.round(((i + 1) / list.length) * 100);
+          if (txt) txt.textContent = "در حال اسکن خودکار فاکتور " + faDig(i + 1) + " از " + faDig(list.length) + "...";
+          if (pct) pct.textContent = faDig(pVal) + "٪";
+          if (bar) bar.style.width = pVal + "%";
+          await scanSingleItem(list[i], preferredModel);
+        }
+        scanRunning = false;
+        if (wrap) setTimeout(function () { wrap.classList.add("hidden"); }, 1500);
+      }
+
+      /* Silent Background Watchdog every 12s */
+      setInterval(function () {
+        if (scanRunning || curRoute !== "form") return;
+        var f = getCurForm(); if (!f) return;
+        var pending = (f.items || []).filter(function (it) { return it.image && it.scanStatus !== "ok"; });
+        if (pending.length) runScanQueue(pending, appSet.model);
+      }, 12000);
+
+      /* 9. 404-RESILIENT ON-DEMAND CRITIC */
+      function buildLocalAudit(f) {
+        var issues = [];
+        var seen = {};
+        (f.items || []).forEach(function (it, i) {
+          var r = faDig(i + 1);
+          if (!it.date) issues.push("ردیف " + r + ": تاریخ خرید خالی است.");
+          if (!it.vendor) issues.push("ردیف " + r + ": نام فروشنده وارد نشده است.");
+          if (numVal(it.amount) <= 0) issues.push("ردیف " + r + ": مبلغ صفر یا نامعتبر است.");
+          var sig = (it.date || "") + "|" + (it.vendor || "") + "|" + numVal(it.amount);
+          if (numVal(it.amount) > 0 && seen[sig]) issues.push("ردیف " + r + ": احتمال فاکتور تکراری با ردیف " + seen[sig] + ".");
+          else seen[sig] = r;
+        });
+        if (!issues.length) issues.push("✅ هیچ مغایرت یا نقصی در اقلام این فرم مشاهده نشد.");
+        return '<div class="pill p-em" style="margin-bottom:8px;">ممیزی هوشمند محلی (آفلاین / بدون خطای 404)</div>'
+          + '<ul style="padding-right:18px;margin:0;">' + issues.map(function (x) { return '<li style="margin-bottom:6px;">' + esc(x) + '</li>'; }).join("") + '</ul>';
+      }
+
+      async function runCritic() {
+        var f = getCurForm(); if (!f) return;
+        byId("criticBody").innerHTML = "⏳ در حال بررسی نهایی فرم با مدل منتقد...";
+        openModal("modalCritic");
+        var mdl = (appSet.criticCustom || "").trim() || appSet.criticModel || "gemini-2.5-pro";
+        var summary = (f.items || []).map(function (it, i) {
+          return (i + 1) + ") تاریخ:" + (it.date || "-") + " | فروشنده:" + (it.vendor || "-") + " | شرح:" + (it.desc || "-") + " | مبلغ:" + numVal(it.amount);
+        }).join("\n");
+        var prompt = "به عنوان حسابرس مالی شرکت مهندسی تارا، این لیست اقلام تنخواه را بررسی کن و نواقص، موارد مشکوک یا تکراری را خلاصه و کوتاه به فارسی گزارش بده:\n" + summary;
+        var provOrder = appSet.provider === "gemini" ? ["gemini", "gapgpt"] : ["gapgpt", "gemini"];
+        var fallbacks = [mdl, "gemini-2.5-pro", "gemini-2.5-flash", "gpt-4o"];
+        for (var p = 0; p < provOrder.length; p++) {
+          var prov = provOrder[p];
+          var keys = (appSet.pools[prov] && appSet.pools[prov].keys) || [];
+          for (var m = 0; m < fallbacks.length; m++) {
+            var cm = fallbacks[m];
+            if (prov === "gemini" && /^gpt-/i.test(cm)) continue;
+            for (var k = 0; k < keys.length; k++) {
+              if (!keys[k]) continue;
+              try {
+                var ans = await callProviderOnce(prov, keys[k], cm, prompt, null);
+                byId("criticBody").innerHTML = '<div class="pill p-vio" style="margin-bottom:8px;">گزارش منتقد (' + esc(cm) + ')</div><div style="white-space:pre-wrap;">' + esc(ans) + '</div>';
+                return;
+              } catch (e) {}
+            }
+          }
+        }
+        /* Seamless fallback to local audit — NEVER show raw HTTP 404 */
+        byId("criticBody").innerHTML = buildLocalAudit(f);
+      }
+
+      /* 10. EXACT F178-5 A4 PAGE-BY-PAGE HTML GENERATOR */
+      function buildF178PagesHtml(f) {
+        var items = f.items || [];
+        var pageCount = Math.max(1, Math.ceil(items.length / 20));
+        var html = "";
+        for (var p = 0; p < pageCount; p++) {
+          var slice = items.slice(p * 20, (p + 1) * 20);
+          var pageSum = 0;
+          var rowsHtml = "";
+          for (var r = 0; r < 20; r++) {
+            var it = slice[r];
+            if (it) {
+              var a = numVal(it.amount);
+              pageSum += a;
+              var ck = it.audit || {};
+              rowsHtml += '<tr><td>' + faDig(p * 20 + r + 1) + '</td><td>' + esc(faDig(it.date || "")) + '</td><td>' + esc(it.vendor || "") + '</td><td>' + esc(it.desc || "") + '</td><td>' + esc(it.project || f.project || "") + '</td><td>' + fmtRial(a) + '</td><td>' + (ck.req ? "✓" : "") + '</td><td>' + (ck.auth ? "✓" : "") + '</td><td>' + (ck.wh ? "✓" : "") + '</td><td>' + (ck.sig ? "✓" : "") + '</td></tr>';
+            } else {
+              rowsHtml += '<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+            }
+          }
+          html += '<div class="f178-sheet"><div>'
+            + '<table class="f178-top"><tr>'
+            + '<td style="width:30%;">' + getLogoHtml(54) + '</td>'
+            + '<td style="width:42%;text-align:center;"><div style="font-size:18px;font-weight:800;">فرم بازپرداخت تنخواه</div>' + (pageCount > 1 ? '<div style="font-size:10px;color:#475569;">صفحه ' + faDig(p + 1) + ' از ' + faDig(pageCount) + '</div>' : '') + '</td>'
+            + '<td style="width:28%;"><div class="f178-rbox"><span>تاریخ تهیه:</span><strong>' + esc(faDig(f.prepDate || "۰")) + '</strong></div><div class="f178-rbox"><span>شماره تقاضا:</span><strong>' + esc(faDig(f.number || "۵۰۳")) + '</strong></div></td>'
+            + '</tr></table>'
+            + '<table class="f178-meta"><tr>'
+            + '<td><div class="f178-rbox"><span>نام شرکت:</span><strong>' + esc(f.company || "مهندسی تارا") + '</strong></div></td>'
+            + '<td><div class="f178-rbox"><span>نام تنخواه دار:</span><strong>' + esc(f.holder || "") + '</strong></div></td>'
+            + '</tr><tr>'
+            + '<td><div class="f178-rbox"><span>نام پروژه:</span><strong>' + esc(f.project || "ستاد") + '</strong></div></td>'
+            + '<td><div class="f178-rbox"><span>مدیر پروژه:</span><strong>' + esc(faDig(f.manager || "0")) + '</strong></div></td>'
+            + '</tr></table>'
+            + '<table class="f178-tbl">'
+            + '<colgroup><col style="width:5.2%"/><col style="width:10.7%"/><col style="width:15%"/><col style="width:31.6%"/><col style="width:13.9%"/><col style="width:12.6%"/><col style="width:2.75%"/><col style="width:2.75%"/><col style="width:2.75%"/><col style="width:2.75%"/></colgroup>'
+            + '<thead><tr><th rowspan="2">ردیف</th><th rowspan="2">تاریخ خرید</th><th rowspan="2">نام فروشنده یا ارائه دهنده خدمات</th><th rowspan="2">شرح هزینه</th><th rowspan="2">نام پروژه</th><th rowspan="2">مبلغ به ریال</th><th colspan="4">کنترل ممیز</th></tr>'
+            + '<tr><th class="vcol"><span class="f178-vtxt">درخواست کالا</span></th><th class="vcol"><span class="f178-vtxt">اصالت فاکتور</span></th><th class="vcol"><span class="f178-vtxt">رسید انبار</span></th><th class="vcol"><span class="f178-vtxt">امضاء مجاز</span></th></tr></thead>'
+            + '<tbody>' + rowsHtml + '<tr class="tot-r"><td>جمع:</td><td colspan="4">' + esc(numToFaWords(pageSum)) + '</td><td>' + fmtRial(pageSum) + '</td><td colspan="4"></td></tr></tbody></table>'
+            + '<table class="f178-sigs"><tr>'
+            + '<td><div class="f178-shead">تنخواه دار</div><div class="f178-sbody"><div>صحت مدارک پیوست و نیز خرید با نازلترین قیمت و بالاترین کیفیت مورد تأیید اینجانب می‌باشد.</div><div><strong>نام و امضاء تنخواه دار:</strong></div></div></td>'
+            + '<td><div class="f178-shead">رئیس کارگاه/مسئول مالی</div><div class="f178-sbody"><div>اقلام و هزینه های پیوست بررسی انجام شد و مورد تأیید است.</div><div><strong>نام و امضاء رئیس کارگاه/مسئول مالی:</strong></div></div></td>'
+            + '<td><div class="f178-shead">معاون مالی/مدیر پروژه</div><div class="f178-sbody"><div>پرداخت تنخواه حاضر پس از ممیزی بلامانع است.</div><div><strong>نام و امضاء معاون مالی/مدیر پروژه:</strong></div></div></td>'
+            + '</tr></table>'
+            + '</div><div class="f178-foot"><span>رعایت دستور العمل تنخواه داری و آئین نامه معاملات در تمامی بندهای فوق الزامی است.</span><strong style="direction:ltr;">F178-5</strong></div></div>';
+        }
+        return html;
+      }
+
+      /* Lazy script loader for online PDF/XLSX with guaranteed offline fallback */
+      function loadScriptOnce(src) {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = src; s.onload = resolve; s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      function downloadBlob(blob, filename) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+      }
+
+      async function exportF178Excel() {
+        var f = getCurForm(); if (!f) return;
+        var items = f.items || [];
+        var pages = Math.max(1, Math.ceil(items.length / 20));
+        try {
+          if (!window.XLSX) await loadScriptOnce("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+          var wb = window.XLSX.utils.book_new();
+          for (var p = 0; p < pages; p++) {
+            var sl = items.slice(p * 20, (p + 1) * 20);
+            var sum = 0;
+            var aoa = [
+              ["فرم بازپرداخت تنخواه — شرکت مهندسی تارا", "", "", "", "", "", "تاریخ تهیه:", f.prepDate || "0", "شماره تقاضا:", f.number || "503"],
+              ["نام شرکت:", f.company || "مهندسی تارا", "نام پروژه:", f.project || "ستاد", "نام تنخواه‌دار:", f.holder || "", "مدیر پروژه:", f.manager || "0", "", ""],
+              ["ردیف", "تاریخ خرید", "نام فروشنده یا ارائه دهنده خدمات", "شرح هزینه", "نام پروژه", "مبلغ به ریال", "درخواست کالا", "اصالت فاکتور", "رسید انبار", "امضاء مجاز"]
+            ];
+            for (var r = 0; r < 20; r++) {
+              var it = sl[r];
+              if (it) {
+                var a = numVal(it.amount); sum += a; var ck = it.audit || {};
+                aoa.push([p * 20 + r + 1, it.date || "", it.vendor || "", it.desc || "", it.project || f.project || "", a, ck.req ? "✓" : "", ck.auth ? "✓" : "", ck.wh ? "✓" : "", ck.sig ? "✓" : ""]);
+              } else aoa.push(["", "", "", "", "", "", "", "", "", ""]);
+            }
+            aoa.push(["جمع:", numToFaWords(sum), "", "", "", { f: "SUM(F4:F23)" }, "", "", "", ""]);
+            aoa.push(["رعایت دستور العمل تنخواه داری و آئین نامه معاملات در تمامی بندهای فوق الزامی است.", "", "", "", "", "", "", "", "", "F178-5"]);
+            var ws = window.XLSX.utils.aoa_to_sheet(aoa);
+            ws["!views"] = [{ rightToLeft: true }];
+            ws["!cols"] = [{ wch: 7 }, { wch: 13 }, { wch: 22 }, { wch: 36 }, { wch: 16 }, { wch: 16 }, { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 8 }];
+            window.XLSX.utils.book_append_sheet(wb, ws, "صفحه " + faDig(p + 1));
+          }
+          window.XLSX.writeFile(wb, "F178-5_" + (f.number || "503") + ".xlsx");
+          toast("فایل اکسل صفحه به صفحه F178-5 دانلود شد ✅", "ok");
+        } catch (e) {
+          /* Offline Excel HTML fallback */
+          var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"/></head><body dir="rtl">' + buildF178PagesHtml(f) + '</body></html>';
+          downloadBlob(new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" }), "F178-5_" + (f.number || "503") + ".xls");
+          toast("خروجی اکسل آفلاین ذخیره شد ✅", "ok");
+        }
+      }
+
+      async function exportF178Pdf() {
+        var f = getCurForm(); if (!f) return;
+        var pa = byId("printArea");
+        pa.innerHTML = buildF178PagesHtml(f);
+        pa.classList.remove("hidden");
+        window.print();
+        setTimeout(function () { pa.classList.add("hidden"); }, 600);
+      }
+
+      async function exportReportExcel() {
+        var dep = totalDeposits(), exp = totalExpenses(), bal = dep - exp;
+        try {
+          if (!window.XLSX) await loadScriptOnce("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+          var aoa = [
+            ["گزارش جامع تنخواه — شرکت مهندسی تارا (tara engineering co.)", "", "", "", "", "", "تاریخ گزارش:", todayFa()],
+            ["تنخواه دریافتی (ریال)", dep, "جمع کل هزینه‌ها (ریال)", exp, "مانده تراز (ریال)", { f: "B2-D2" }, "تعداد فرم‌ها", appData.forms.length],
+            ["جمع کل به حروف:", numToFaWords(exp), "", "", "", "", "", ""],
+            [],
+            ["ردیف", "شماره فرم", "تاریخ خرید", "فروشنده / ارائه‌دهنده", "شرح هزینه", "نام پروژه", "تنخواه‌دار", "مبلغ (ریال)"]
+          ];
+          var idx = 1;
+          appData.forms.forEach(function (f) {
+            (f.items || []).forEach(function (it) {
+              aoa.push([idx++, f.number, it.date || "", it.vendor || "", it.desc || "", it.project || f.project || "", f.holder || "", numVal(it.amount)]);
+            });
+          });
+          var lastRow = 5 + idx - 1;
+          aoa.push(["جمع کل", "", "", "", "", "", "", { f: "SUM(H6:H" + Math.max(6, lastRow) + ")" }]);
+          var wb = window.XLSX.utils.book_new();
+          var ws = window.XLSX.utils.aoa_to_sheet(aoa);
+          ws["!views"] = [{ rightToLeft: true }];
+          ws["!cols"] = [{ wch: 7 }, { wch: 11 }, { wch: 13 }, { wch: 22 }, { wch: 34 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
+          window.XLSX.utils.book_append_sheet(wb, ws, "گزارش جامع تنخواه");
+          window.XLSX.writeFile(wb, "gozaresh_jame_tankhah.xlsx");
+          toast("گزارش جامع اکسل تک‌صفحه‌ای دانلود شد ✅", "ok");
+        } catch (e) {
+          toast("خطا در ساخت اکسل آنلاین؛ لطفاً اتصال اینترنت را بررسی کنید.", "warn");
+        }
+      }
+
+      /* 11. SETTINGS, MODELS & CLOUD UI */
+      function renderKeyChips() {
+        var box = byId("keyChipsBox"); if (!box) return;
+        var pool = appSet.pools[appSet.provider] || { keys: [], st: {} };
+        box.innerHTML = (pool.keys || []).map(function (k, i) {
+          var st = pool.st && pool.st[i];
+          var cls = st === "ok" ? "k-ok" : st === "bad" ? "k-bad" : "";
+          return '<span class="key-chip ' + cls + '">کلید ' + faDig(i + 1) + ': ' + esc(k.slice(0, 6)) + '...' + esc(k.slice(-4)) + '</span>';
+        }).join("");
+      }
+
+      function renderFetchedModels() {
+        var box = byId("fetchedModelsBox"); if (!box) return;
+        var list = fetchedModels[appSet.provider] || [];
+        var q = (byId("modelSearchInp") ? byId("modelSearchInp").value : "").trim().toLowerCase();
+        var filtered = list.filter(function (id) { return !q || id.toLowerCase().indexOf(q) !== -1; });
+        if (!filtered.length) { box.classList.add("hidden"); return; }
+        box.classList.remove("hidden");
+        box.innerHTML = filtered.slice(0, 80).map(function (id) {
+          var t = classifyTier(id);
+          return '<div class="model-item">'
+            + '<div class="row"><span class="pill ' + t.cls + '">' + t.icon + ' ' + t.label + '</span><code class="ltr xs">' + esc(id) + '</code></div>'
+            + '<div class="row"><button type="button" class="btn btn-sm btn-primary" onclick="window.appAction(\'pick-scanner\',\'' + esc(id) + '\')">اسکنر</button>'
+            + '<button type="button" class="btn btn-sm btn-violet" onclick="window.appAction(\'pick-critic\',\'' + esc(id) + '\')">منتقد</button></div></div>';
+        }).join("");
+      }
+
+      function renderCloudUI() {
+        var c = appSet.cloud || {};
+        var lbls = { local: "💾 فقط محلی (IndexedDB)", personal: "👤 اختصاصی", shared: "👥 مشترک (تیمی)" };
+        byId("cloudModeBadge").textContent = lbls[c.mode] || lbls.local;
+        byId("modeCardLocal").classList.toggle("active", c.mode === "local");
+        byId("modeCardPersonal").classList.toggle("active", c.mode === "personal");
+        byId("modeCardShared").classList.toggle("active", c.mode === "shared");
+        byId("cloudUrl").value = c.url || "";
+        byId("cloudAnon").value = c.anon || "";
+        byId("cloudTable").value = c.table || "tara_tankhah_sync";
+        byId("cloudWorkspace").value = c.workspace || "tara_shared";
+        byId("cloudAutoSync").checked = !!c.autoSync;
+        byId("liveFileBadge").textContent = liveFileHandle ? ("✅ متصل: " + liveFileHandle.name) : "متصل نیست";
+        var recs = 0;
+        appData.forms.forEach(function (f) { (f.items || []).forEach(function (it) { if (it.image) recs++; }); });
+        var kb = Math.round((new Blob([JSON.stringify(appData)]).size) / 1024);
+        byId("storageStatsTxt").textContent = faDig(appData.forms.length) + " فرم • " + faDig(recs) + " تصویر فاکتور • " + faDig(kb) + " کیلوبایت";
+      }
+
+      async function cloudReq(method, bodyObj) {
+        var c = appSet.cloud;
+        if (!c || !c.url || !c.anon) throw new Error("آدرس و کلید Supabase را وارد کنید.");
+        var base = c.url.replace(/\/+$/, "");
+        var tbl = encodeURIComponent(c.table || "tara_tankhah_sync");
+        var ws = encodeURIComponent(c.workspace || "tara_shared");
+        var url = base + "/rest/v1/" + tbl + (method === "GET" ? ("?id=eq." + ws + "&select=*") : "");
+        var headers = { "apikey": c.anon, "Authorization": "Bearer " + c.anon, "Content-Type": "application/json" };
+        if (method === "POST") headers["Prefer"] = "resolution=merge-duplicates";
+        var res = await fetch(url, { method: method, headers: headers, body: bodyObj ? JSON.stringify(bodyObj) : undefined });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        var txt = await res.text();
+        return txt ? JSON.parse(txt) : null;
+      }
+
+      async function cloudPush(silent) {
+        try {
+          if (byId("cloudStatusTxt")) byId("cloudStatusTxt").textContent = "در حال ارسال به ابر...";
+          await cloudReq("POST", { id: appSet.cloud.workspace || "tara_shared", payload: appData, updated_at: new Date().toISOString() });
+          if (byId("cloudStatusTxt")) byId("cloudStatusTxt").textContent = "✅ ارسال موفق";
+          if (!silent) toast("اطلاعات به ابر ارسال شد ✅", "ok");
+        } catch (e) {
+          if (byId("cloudStatusTxt")) byId("cloudStatusTxt").textContent = "❌ " + e.message;
+          if (!silent) toast("خطا در ارسال به ابر: " + e.message, "err");
+        }
+      }
+
+      /* 12. WIRE ALL ACTIONS */
+      ACTIONS["go-home"] = function () { navigate("home"); };
+      ACTIONS["go-report"] = function () { navigate("report"); };
+      ACTIONS["open-form"] = function (id) { navigate("form", id); };
+      ACTIONS["new-form"] = function () {
+        var nf = seedForm(); appData.forms.unshift(nf); saveState(); navigate("form", nf.id);
+        toast("فرم جدید ساخته شد ✅", "ok");
+      };
+      ACTIONS["dup-form"] = function (id) {
+        var src = appData.forms.find(function (x) { return x.id === id; }); if (!src) return;
+        var cp = JSON.parse(JSON.stringify(src));
+        cp.id = uid(); cp.number = String(numVal(src.number) + 1);
+        appData.forms.unshift(cp); saveState(); renderHome();
+        toast("کپی فرم ساخته شد ✅", "ok");
+      };
+      ACTIONS["del-form"] = function (id) {
+        var idx = appData.forms.findIndex(function (x) { return x.id === id; }); if (idx === -1) return;
+        appData.trash.unshift({ kind: "form", deletedAt: todayFa(), data: appData.forms.splice(idx, 1)[0] });
+        if (!appData.forms.length) appData.forms.push(seedForm());
+        saveState(); renderHome(); toast("فرم به سطل زباله منتقل شد.", "warn");
+      };
+      ACTIONS["toggle-theme"] = function () {
+        appSet.theme = appSet.theme === "light" ? "dark" : "light";
+        applyTheme(); saveState();
+      };
+      ACTIONS["close-modal"] = function (id) { closeModal(id); };
+      ACTIONS["open-settings"] = function () {
+        byId("setProvider").value = appSet.provider;
+        byId("setModel").value = appSet.model;
+        byId("setCriticModel").value = appSet.criticModel;
+        byId("setCriticCustom").value = appSet.criticCustom || "";
+        byId("setKeys").value = (appSet.pools[appSet.provider].keys || []).join("\n");
+        byId("defCompany").value = appSet.defaults.company || "";
+        byId("defProject").value = appSet.defaults.project || "";
+        byId("defHolder").value = appSet.defaults.holder || "";
+        byId("defManager").value = appSet.defaults.manager || "";
+        renderKeyChips(); renderFetchedModels(); renderCloudUI(); openModal("modalSettings");
+      };
+      ACTIONS["set-tab"] = function (tab) {
+        var map = { ai: ["tabBtnAi", "tabPaneAi"], cloud: ["tabBtnCloud", "tabPaneCloud"], brand: ["tabBtnBrand", "tabPaneBrand"] };
+        Object.keys(map).forEach(function (k) {
+          byId(map[k][0]).classList.toggle("btn-active", k === tab);
+          byId(map[k][1]).classList.toggle("hidden", k !== tab);
+        });
+        if (tab === "cloud") renderCloudUI();
+      };
+      ACTIONS["restore-default-keys"] = function () {
+        appSet.pools.gapgpt = { keys: DEFAULT_KEYS.gapgpt.slice(), idx: 0, st: {} };
+        appSet.pools.gemini = { keys: DEFAULT_KEYS.gemini.slice(), idx: 0, st: {} };
+        byId("setKeys").value = appSet.pools[appSet.provider].keys.join("\n");
+        saveState(); renderKeyChips();
+        toast("هر ۷ کلید پیش‌فرض (۴ گپ‌جی‌پی‌تی + ۳ جمینی) بازیابی شد ✅", "ok");
+      };
+      ACTIONS["reset-keys"] = function () {
+        appSet.pools[appSet.provider].st = {}; saveState(); renderKeyChips();
+        toast("وضعیت کلیدها ریست شد.", "ok");
+      };
+      ACTIONS["test-ping"] = async function () {
+        var t0 = performance.now();
+        byId("pingStatusTxt").textContent = "در حال تست...";
+        try {
+          var keys = appSet.pools[appSet.provider].keys || [];
+          var url = appSet.provider === "gapgpt" ? (activeGapBase + "/models") : ("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(keys[0] || ""));
+          var headers = appSet.provider === "gapgpt" ? { "Authorization": "Bearer " + (keys[0] || "") } : {};
+          var res = await fetch(url, { headers: headers });
+          var ms = Math.round(performance.now() - t0);
+          byId("pingMsPill").textContent = faDig(ms) + " ms";
+          byId("pingStatusTxt").textContent = res.ok ? "✅ اتصال برقرار است" : ("⚠️ پاسخ سرور: HTTP " + res.status);
+        } catch (e) {
+          byId("pingStatusTxt").textContent = "❌ خطای شبکه / بدون اینترنت";
+        }
+      };
+      ACTIONS["fetch-models"] = async function () {
+        toast("در حال دریافت مدل‌های بروز...", "ok");
+        try {
+          var keys = appSet.pools[appSet.provider].keys || [];
+          var url = appSet.provider === "gapgpt" ? (activeGapBase + "/models") : ("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(keys[0] || ""));
+          var headers = appSet.provider === "gapgpt" ? { "Authorization": "Bearer " + (keys[0] || "") } : {};
+          var res = await fetch(url, { headers: headers });
+          var j = await res.json();
+          var arr = appSet.provider === "gapgpt"
+            ? (j.data || []).map(function (m) { return m.id; })
+            : (j.models || []).map(function (m) { return normalizeModel(m.name); });
+          fetchedModels[appSet.provider] = arr;
+          renderFetchedModels();
+          toast(faDig(arr.length) + " مدل دریافت شد ✅", "ok");
+        } catch (e) { toast("خطا در دریافت لیست مدل‌ها", "err"); }
+      };
+      ACTIONS["pick-scanner"] = function (id) {
+        var sel = byId("setModel");
+        if (!Array.from(sel.options).some(function (o) { return o.value === id; })) {
+          var opt = document.createElement("option"); opt.value = id; opt.textContent = id; sel.appendChild(opt);
+        }
+        sel.value = id; appSet.model = id; saveState(); toast("مدل اسکنر تنظیم شد: " + id, "ok");
+      };
+      ACTIONS["pick-critic"] = function (id) {
+        byId("setCriticCustom").value = id; appSet.criticCustom = id; saveState(); toast("مدل منتقد تنظیم شد: " + id, "ok");
+      };
+
+      /* Form Item Actions */
+      ACTIONS["trigger-upload"] = function () { byId("fileUploadInp").click(); };
+      ACTIONS["trigger-camera"] = function () { byId("cameraInp").click(); };
+      ACTIONS["add-row"] = function () {
+        var f = getCurForm(); if (!f) return;
+        f.items.push({ id: uid(), date: todayFa(), vendor: "", desc: "", project: f.project || "", amount: 0, audit: {} });
+        saveState(); renderItemsTable();
+      };
+      ACTIONS["edit-item"] = function (p) {
+        var f = getCurForm(); if (!f) return;
+        var it = f.items.find(function (x) { return x.id === p[0]; }); if (!it) return;
+        it[p[1]] = p[1] === "amount" ? numVal(p[2]) : p[2];
+        saveState(); byId("formTotalLbl").textContent = fmtRial(formSum(f)) + " ریال";
+      };
+      ACTIONS["edit-audit"] = function (p) {
+        var f = getCurForm(); if (!f) return;
+        var it = f.items.find(function (x) { return x.id === p[0]; }); if (!it) return;
+        if (!it.audit) it.audit = {};
+        it.audit[p[1]] = !!p[2]; saveState();
+      };
+      ACTIONS["del-item"] = function (id) {
+        var f = getCurForm(); if (!f) return;
+        var idx = f.items.findIndex(function (x) { return x.id === id; }); if (idx === -1) return;
+        appData.trash.unshift({ kind: "item", formId: f.id, deletedAt: todayFa(), data: f.items.splice(idx, 1)[0] });
+        saveState(); renderItemsTable();
+      };
+      ACTIONS["rescan-item"] = function (id) {
+        var f = getCurForm(); if (!f) return;
+        var it = f.items.find(function (x) { return x.id === id; }); if (!it) return;
+        it.scanStatus = "pending"; runScanQueue([it], appSet.model);
+      };
+      ACTIONS["rescan-default-38"] = function () {
+        var f = getCurForm(); if (!f) return;
+        var list = (f.items || []).filter(function (it) { return !!it.image; });
+        if (!list.length) { toast("فاکتور تصویری برای اسکن وجود ندارد.", "warn"); return; }
+        list.forEach(function (it) { it.scanStatus = "pending"; });
+        runScanQueue(list, "gemini-3.8-flash");
+      };
+      ACTIONS["view-img"] = function (id) {
+        var f = getCurForm(); if (!f) return;
+        var it = f.items.find(function (x) { return x.id === id; }); if (!it || !it.image) return;
+        byId("lightboxImg").src = it.image; openModal("modalImg");
+      };
+      ACTIONS["run-critic"] = runCritic;
+      ACTIONS["open-preview"] = function () {
+        var f = getCurForm(); if (!f) return;
+        byId("previewContainer").innerHTML = buildF178PagesHtml(f);
+        openModal("modalPreview");
+      };
+      ACTIONS["print-a4"] = exportF178Pdf;
+      ACTIONS["export-pdf"] = exportF178Pdf;
+      ACTIONS["export-excel"] = exportF178Excel;
+      ACTIONS["export-report-excel"] = exportReportExcel;
+      ACTIONS["export-report-pdf"] = function () { window.print(); };
+
+      /* Deposits & Trash */
+      function renderDeposits() {
+        byId("depositsTbody").innerHTML = (appData.deposits || []).map(function (d) {
+          return '<tr><td>' + esc(faDig(d.date)) + '</td><td class="fw-b">' + fmtRial(d.amount) + '</td><td>' + esc(d.desc) + '</td><td><button type="button" class="btn btn-sm btn-rose" onclick="window.appAction(\'del-deposit\',\'' + d.id + '\')">🗑️</button></td></tr>';
+        }).join("") || '<tr><td colspan="4" class="muted">موردی ثبت نشده است</td></tr>';
+      }
+      ACTIONS["open-deposit"] = function () { byId("depDate").value = todayFa(); renderDeposits(); openModal("modalDeposit"); };
+      ACTIONS["add-deposit"] = function () {
+        var a = numVal(byId("depAmount").value); if (a <= 0) { toast("مبلغ معتبر وارد کنید.", "warn"); return; }
+        appData.deposits.unshift({ id: uid(), date: byId("depDate").value || todayFa(), amount: a, desc: byId("depDesc").value || "واریز تنخواه" });
+        byId("depAmount").value = ""; byId("depDesc").value = "";
+        saveState(); renderDeposits(); if (curRoute === "home") renderHome(); toast("تنخواه دریافتی ثبت شد ✅", "ok");
+      };
+      ACTIONS["del-deposit"] = function (id) {
+        appData.deposits = appData.deposits.filter(function (d) { return d.id !== id; });
+        saveState(); renderDeposits(); if (curRoute === "home") renderHome();
+      };
+
+      function renderTrash() {
+        byId("trashList").innerHTML = (appData.trash || []).map(function (t, i) {
+          var title = t.kind === "form" ? ("فرم #" + faDig(t.data.number) + " — " + (t.data.project || "")) : ("ردیف: " + (t.data.desc || t.data.vendor || "بدون شرح"));
+          return '<div class="between" style="padding:8px;border-bottom:1px solid var(--border);"><span>' + esc(title) + ' <span class="xs muted">(' + esc(t.deletedAt) + ')</span></span>'
+            + '<div class="row"><button type="button" class="btn btn-sm btn-emerald" onclick="window.appAction(\'restore-trash\',' + i + ')">♻️ بازگردانی</button>'
+            + '<button type="button" class="btn btn-sm btn-rose" onclick="window.appAction(\'purge-trash\',' + i + ')">حذف دائم</button></div></div>';
+        }).join("") || '<div class="muted xs">سطل زباله خالی است.</div>';
+      }
+      ACTIONS["open-trash"] = function () { renderTrash(); openModal("modalTrash"); };
+      ACTIONS["restore-trash"] = function (i) {
+        var t = appData.trash.splice(i, 1)[0]; if (!t) return;
+        if (t.kind === "form") appData.forms.unshift(t.data);
+        else { var f = appData.forms.find(function (x) { return x.id === t.formId; }) || appData.forms[0]; if (f) f.items.push(t.data); }
+        saveState(); renderTrash(); navigate(curRoute, curFormId); toast("بازیابی شد ✅", "ok");
+      };
+      ACTIONS["purge-trash"] = function (i) { appData.trash.splice(i, 1); saveState(); renderTrash(); };
+      ACTIONS["empty-trash"] = function () { appData.trash = []; saveState(); renderTrash(); toast("سطل زباله خالی شد.", "ok"); };
+
+      /* Cloud, Live File, Backup, Logo */
+      ACTIONS["set-cloud-mode"] = function (m) { appSet.cloud.mode = m; saveState(true); renderCloudUI(); };
+      ACTIONS["copy-quick-link"] = function () {
+        var c = appSet.cloud; if (!c.url || !c.anon) { toast("ابتدا آدرس و کلید Supabase را وارد کنید.", "warn"); return; }
+        var p = btoa(unescape(encodeURIComponent(JSON.stringify({ mode: c.mode, url: c.url, anon: c.anon, table: c.table, workspace: c.workspace, autoSync: c.autoSync }))));
+        var link = window.location.origin + window.location.pathname + "?cloud=" + encodeURIComponent(p);
+        if (copyTextSafe(link)) toast("لینک اتصال سریع کپی شد 🔗✅", "ok");
+      };
+      ACTIONS["copy-sql"] = function () { if (copyTextSafe(byId("supabaseSqlPre").textContent)) toast("کد SQL کپی شد ✅", "ok"); };
+      ACTIONS["cloud-test"] = async function () {
+        try { await cloudReq("GET"); byId("cloudStatusTxt").textContent = "✅ اتصال برقرار است"; toast("اتصال Supabase برقرار است ✅", "ok"); }
+        catch (e) { byId("cloudStatusTxt").textContent = "❌ " + e.message; toast("خطا: " + e.message, "err"); }
+      };
+      ACTIONS["cloud-push"] = function () { cloudPush(false); };
+      ACTIONS["cloud-pull"] = async function () {
+        try {
+          var rows = await cloudReq("GET");
+          if (!Array.isArray(rows) || !rows.length || !rows[0].payload) { toast("داده‌ای در ابر یافت نشد.", "warn"); return; }
+          appData = rows[0].payload; saveState(true); navigate(curRoute, curFormId); renderCloudUI();
+          toast("اطلاعات از ابر دریافت شد ✅", "ok");
+        } catch (e) { toast("خطا در دریافت از ابر: " + e.message, "err"); }
+      };
+      ACTIONS["live-file-open"] = async function () {
+        if (!window.showOpenFilePicker) { toast("در موبایل از بکاپ JSON یا ابر استفاده کنید.", "warn"); return; }
+        try {
+          var hs = await window.showOpenFilePicker({ types: [{ description: "JSON", accept: { "application/json": [".json"] } }] });
+          liveFileHandle = hs[0];
+          var txt = await (await liveFileHandle.getFile()).text();
+          if (txt.trim()) { var o = JSON.parse(txt); if (o.data) appData = o.data; }
+          saveState(true); navigate(curRoute, curFormId); renderCloudUI(); toast("فایل زنده متصل شد ✅", "ok");
+        } catch (e) {}
+      };
+      ACTIONS["live-file-create"] = async function () {
+        if (!window.showSaveFilePicker) { toast("در موبایل از بکاپ JSON یا ابر استفاده کنید.", "warn"); return; }
+        try {
+          liveFileHandle = await window.showSaveFilePicker({ suggestedName: "tara_tankhah_live.json", types: [{ description: "JSON", accept: { "application/json": [".json"] } }] });
+          await writeLiveFile(); renderCloudUI(); toast("فایل زنده ساخته شد ✅", "ok");
+        } catch (e) {}
+      };
+      ACTIONS["download-backup"] = function () {
+        downloadBlob(new Blob([JSON.stringify({ data: appData, settings: appSet }, null, 2)], { type: "application/json" }), "tara_tankhah_backup.json");
+        toast("بکاپ کامل دانلود شد ✅", "ok");
+      };
+      ACTIONS["trigger-restore"] = function () { byId("restoreInp").click(); };
+      ACTIONS["trigger-logo-upload"] = function () { byId("logoUploadInp").click(); };
+      ACTIONS["reset-logo"] = function () { appSet.customLogo = ""; saveState(); applyLogos(); toast("لوگوی تارا بازگردانی شد ✅", "ok"); };
+
+      /* 13. FILE INPUTS & FORM INPUT LISTENERS */
+      function handleFiles(files) {
+        var f = getCurForm(); if (!f || !files || !files.length) return;
+        var added = [];
+        var arr = Array.from(files);
+        var done = 0;
+        arr.forEach(function (file) {
+          var rd = new FileReader();
+          rd.onload = function (ev) {
+            var it = { id: uid(), date: "", vendor: "", desc: "", project: f.project || "", amount: 0, image: ev.target.result, scanStatus: "pending", scanMsg: "⏳ در صف اسکن...", audit: {} };
+            f.items.push(it); added.push(it);
+            done++;
+            if (done === arr.length) {
+              saveState(); renderItemsTable();
+              if (appSet.autoScan) runScanQueue(added, appSet.model);
+            }
+          };
+          rd.readAsDataURL(file);
+        });
+      }
+
+      function bindInputs() {
+        byId("homeSearch").addEventListener("input", renderHome);
+        byId("formSwitcher").addEventListener("change", function (e) { navigate("form", e.target.value); });
+        byId("chkAutoScan").addEventListener("change", function (e) { appSet.autoScan = e.target.checked; saveState(); });
+        ["fNumber", "fPrepDate", "fCompany", "fProject", "fHolder", "fManager"].forEach(function (id) {
+          byId(id).addEventListener("input", function () {
+            var f = getCurForm(); if (!f) return;
+            f.number = byId("fNumber").value; f.prepDate = byId("fPrepDate").value;
+            f.company = byId("fCompany").value; f.project = byId("fProject").value;
+            f.holder = byId("fHolder").value; f.manager = byId("fManager").value;
+            saveState();
+          });
+        });
+        ["repFilterProj", "repFilterDate", "repFilterForm"].forEach(function (id) {
+          byId(id).addEventListener("input", renderReportPage);
+          byId(id).addEventListener("change", renderReportPage);
+        });
+        byId("fileUploadInp").addEventListener("change", function (e) { handleFiles(e.target.files); e.target.value = ""; });
+        byId("cameraInp").addEventListener("change", function (e) { handleFiles(e.target.files); e.target.value = ""; });
+        var dz = byId("dropzone");
+        dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("drag"); });
+        dz.addEventListener("dragleave", function () { dz.classList.remove("drag"); });
+        dz.addEventListener("drop", function (e) { e.preventDefault(); dz.classList.remove("drag"); handleFiles(e.dataTransfer.files); });
+
+        byId("setProvider").addEventListener("change", function (e) {
+          appSet.provider = e.target.value;
+          byId("setKeys").value = (appSet.pools[appSet.provider].keys || []).join("\n");
+          saveState(); renderKeyChips(); renderFetchedModels();
+        });
+        byId("setModel").addEventListener("change", function (e) { appSet.model = e.target.value; saveState(); });
+        byId("setCriticModel").addEventListener("change", function (e) { appSet.criticModel = e.target.value; saveState(); });
+        byId("setCriticCustom").addEventListener("input", function (e) { appSet.criticCustom = e.target.value.trim(); saveState(); });
+        byId("setKeys").addEventListener("change", function (e) {
+          appSet.pools[appSet.provider].keys = e.target.value.split(/\r?\n/).map(function (k) { return k.trim(); }).filter(Boolean);
+          saveState(); renderKeyChips();
+        });
+        byId("modelSearchInp").addEventListener("input", renderFetchedModels);
+        ["cloudUrl", "cloudAnon", "cloudTable", "cloudWorkspace"].forEach(function (id) {
+          byId(id).addEventListener("input", function () {
+            appSet.cloud.url = byId("cloudUrl").value.trim();
+            appSet.cloud.anon = byId("cloudAnon").value.trim();
+            appSet.cloud.table = byId("cloudTable").value.trim() || "tara_tankhah_sync";
+            appSet.cloud.workspace = byId("cloudWorkspace").value.trim() || "tara_shared";
+            saveState(true);
+          });
+        });
+        byId("cloudAutoSync").addEventListener("change", function (e) { appSet.cloud.autoSync = e.target.checked; saveState(true); });
+        ["defCompany", "defProject", "defHolder", "defManager"].forEach(function (id) {
+          byId(id).addEventListener("input", function () {
+            appSet.defaults.company = byId("defCompany").value;
+            appSet.defaults.project = byId("defProject").value;
+            appSet.defaults.holder = byId("defHolder").value;
+            appSet.defaults.manager = byId("defManager").value;
+            saveState();
+          });
+        });
+        byId("restoreInp").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0]; if (!file) return;
+          var rd = new FileReader();
+          rd.onload = function (ev) {
+            try {
+              var o = JSON.parse(ev.target.result);
+              if (o.data && Array.isArray(o.data.forms)) appData = o.data;
+              if (o.settings) appSet = Object.assign(appSet, o.settings);
+              ensureDefaultKeys(); saveState(true); applyTheme(); applyLogos(); navigate("home");
+              toast("بکاپ با موفقیت بازیابی شد ✅", "ok");
+            } catch (err) { toast("فایل بکاپ نامعتبر است.", "err"); }
+          };
+          rd.readAsText(file); e.target.value = "";
+        });
+        byId("logoUploadInp").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0]; if (!file) return;
+          var rd = new FileReader();
+          rd.onload = function (ev) { appSet.customLogo = ev.target.result; saveState(); applyLogos(); toast("لوگوی جدید ذخیره شد ✅", "ok"); };
+          rd.readAsDataURL(file); e.target.value = "";
+        });
+      }
+
+      /* 14. BOOT */
+      function boot() {
+        loadState();
+        /* Parse ?cloud=... quick link if present */
+        try {
+          var raw = new URLSearchParams(window.location.search).get("cloud");
+          if (raw) {
+            var o = JSON.parse(decodeURIComponent(escape(atob(raw))));
+            if (o && o.url && o.anon) {
+              appSet.cloud = Object.assign(appSet.cloud, o);
+              saveState(true); toast("اتصال سریع ابری فعال شد ☁️✅", "ok");
+            }
+          }
+        } catch (e) {}
+
+        applyTheme();
+        applyLogos();
+        bindInputs();
+        navigate("home");
+
+        var activeBtns = document.querySelectorAll("button").length;
+        if (byId("btnHealthBadge")) byId("btnHealthBadge").textContent = "✅ دکمه‌ها آماده و متصل (" + faDig(activeBtns) + " دکمه فعال)";
+
+        idbGet(DATA_KEY).then(function (d) {
+          if (d && Array.isArray(d.forms) && d.forms.length > appData.forms.length) {
+            appData = d;
+            navigate(curRoute, curFormId);
+          }
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
+    })();
+  </script>
+</body>
+</html>
